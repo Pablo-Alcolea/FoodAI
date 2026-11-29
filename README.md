@@ -42,14 +42,14 @@ On a phone, the camera button opens the camera. Offline mode does not work over 
 |---|---|
 | **Fridge** | Add ingredients manually (name with autocomplete, quantity, unit, expiry date, and category), adjust quantities, mark pantry staples with a star, and delete items. Get alerts for items that are expiring or running low. |
 | **Scan** | Take a photo with the camera or choose one from your gallery. Review and edit the detected items before adding them to your fridge. *Recognition is in demo mode* (see below). |
-| **Suggestions** | Get recipes based on your fridge, diet, and level. Recipes you can make with everything you have come first, with priority given to ingredients that are close to expiring. Recipes cooked today or yesterday are not suggested. |
-| **Recipe** | See available and missing ingredients for the selected number of servings, nutrition information, and an option to add missing ingredients to your shopping list. |
-| **Cooking mode** | Follow one step per screen, use timers with sound and vibration, and keep the screen awake. When you finish, ingredient quantities are deducted from your fridge (pantry staples are kept), the meal is added to your history, and you earn points. |
+| **Suggestions** | Get recipes based on your fridge, diet, and level. Recipes you can make with everything you have come first, with priority given to ingredients that are close to expiring, and then to the healthiest recipes for your goal. Recipes cooked today or yesterday are not suggested. A weekly challenge on the home screen encourages five healthy meals a week. |
+| **Recipe** | Start cooking and choose the servings at the top. An "At a glance" summary comes before the ingredients: time, nutrition, how much of your daily target one serving covers, health tags and a tip to make it healthier. The dish photo opens from the thumbnail next to the title. Below are the available and missing ingredients and an option to add the missing ones to your shopping list. |
+| **Cooking mode** | Follow one step per screen, use timers with sound and vibration, and keep the screen awake. When you finish, ingredient quantities are deducted from your fridge (pantry staples are kept), the meal is added to your history, and you earn points (plus a bonus for healthy recipes). |
 | **Shopping list** | Add items, mark them as purchased, and move them to your fridge with one tap. Get suggestions based on low-stock or expired items and ingredients missing from recipes you are close to making. |
 | **Streak / calendar** | Browse a monthly calendar of what you cooked, your current streak, and your longest streak. |
 | **Discover** | Search by dish or ingredient, and filter by protein, carbohydrates, cooking time, level, or recipes you can make with what you have. |
 | **Favorites** | Save recipes with the heart button. |
-| **Profile** | Set your name, diet (which filters out recipes with meat or animal products), and goal. Track your level and progress, see your daily and weekly macros, and turn macro tracking on or off. |
+| **Profile** | Set your name, diet (which filters out recipes with meat or animal products), and goal. Optionally add your height, weight, age, sex and activity level to get personal calorie and protein targets (Mifflin-St Jeor estimate). Track your level and progress, see your daily and weekly macros, and turn macro tracking on or off. |
 | **Your data** | Everything is stored in your browser (`localStorage`). You can download a backup, restore it, load demo data, or delete everything. |
 | **PWA** | Install the app and use it offline when served from `localhost` or over `https`. |
 
@@ -71,7 +71,7 @@ foodIA/
 │   ├── store.js            ← state: `data` (persistent) and `ui` (temporary)
 │   ├── router.js           ← hash routes (#/fridge, #/recipe/id, etc.)
 │   ├── lib/                ← utilities: dates, text, and events
-│   ├── domain/             ← business logic without HTML: fridge, recipes, stats, demo
+│   ├── domain/             ← business logic without HTML: fridge, recipes, stats, health, demo
 │   ├── services/recognition.js ← photo recognition
 │   ├── ui/                 ← icons and reusable components (cards, header, etc.)
 │   └── views/              ← one file per screen

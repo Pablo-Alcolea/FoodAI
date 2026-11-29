@@ -38,7 +38,6 @@ svg.s{width:17px;height:17px}
 .ph{position:relative;height:150px;display:flex;align-items:center;justify-content:center;border-bottom:1.5px solid #1E2A22;overflow:hidden}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph svg.dish{width:124px;height:93px}
-.star{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:#fff;border:1.5px solid #1E2A22;display:flex;align-items:center;justify-content:center;color:#B07800}
 .lock{position:absolute;left:10px;top:10px;display:inline-flex;gap:6px;align-items:center;background:#1E2A22;color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px}
 .cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
 .cbody h3{font-size:19px;line-height:1.25;padding-right:48px}
@@ -262,3 +261,32 @@ label.shutter{cursor:pointer}
 .btn.danger{background:#B42E44;border-color:#B42E44;color:#fff}
 .confirm{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
 .ing li.check .tag{color:#5B665E}
+
+/* recipe screen: title row with photo thumbnail, actions on top, summary first */
+.rtop{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.rtitle{flex:1;min-width:0}
+.rtitle .eyebrow{margin-bottom:2px}
+.thumb{position:relative;flex:none;width:76px;height:76px;border-radius:18px;border:1.5px solid #1E2A22;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center}
+.thumb svg.dish{width:58px;height:44px}
+.thumb.on{box-shadow:0 0 0 3px #BFD9C6}
+.thumbbadge{position:absolute;right:4px;bottom:4px;width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid #1E2A22;display:flex;align-items:center;justify-content:center}
+.ractions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-bottom:22px}
+.servings{display:flex;align-items:center;gap:12px;font-weight:600}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.summary .facts{font-size:15px;color:#3E4A42;margin-bottom:8px}
+.fit{margin-top:12px;font-size:15px;line-height:1.45}
+.health{margin-top:16px;padding:14px 16px;border-radius:14px;background:#FFF6EE;border:1.5px solid #E39A63;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45}
+.health.good{background:#F2F8F3;border-color:#2E7D4F}
+.hhead{display:flex;align-items:center;gap:8px;font-weight:700;color:#1F5C39}
+.health:not(.good) .hhead{color:#9A4508}
+.htags{display:flex;flex-wrap:wrap;gap:6px}
+.htag{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#1F5C39;background:#E3F0E6;border-radius:999px;padding:3px 10px}
+.htag.warn{color:#9A4508;background:#FBE0CB}
+@media (max-width:600px){.ractions > .btn.primary{width:100%}.thumb{width:64px;height:64px}}
+
+/* home: healthy week challenge */
+.challenge{background:#fff;border:1.5px solid #2E7D4F;border-radius:18px;padding:16px 18px;margin-bottom:22px;display:flex;flex-direction:column;gap:10px}
+.chtop{display:flex;align-items:center;gap:12px}
+.chicon{flex:none;width:44px;height:44px;border-radius:50%;background:#E3F0E6;color:#1F5C39;display:flex;align-items:center;justify-content:center}
+.chtitle{font-weight:700;font-size:16px}
+.linkbtn{border:0;background:none;padding:0;font:inherit;color:#1F5C39;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:44px}

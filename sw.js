@@ -2,13 +2,13 @@
 // While you develop, you always get the latest files from the server.
 // Recipe photos (assets/recipes/) are not precached: each one is cached the first time it is shown.
 
-const CACHE = 'foodai-v2';
+const CACHE = 'foodai-v3';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'data/recipes.json', 'data/ingredients.json',
   'js/main.js', 'js/store.js', 'js/router.js', 'js/config.js',
   'js/lib/dates.js', 'js/lib/utils.js', 'js/lib/dom.js',
-  'js/domain/catalog.js', 'js/domain/fridge.js', 'js/domain/stats.js', 'js/domain/recipes.js', 'js/domain/demo.js',
+  'js/domain/catalog.js', 'js/domain/fridge.js', 'js/domain/stats.js', 'js/domain/recipes.js', 'js/domain/demo.js', 'js/domain/health.js',
   'js/services/recognition.js', 'js/ui/icons.js', 'js/ui/components.js',
   'js/views/home.js', 'js/views/scan.js', 'js/views/recipe.js', 'js/views/cook.js', 'js/views/fridge.js',
   'js/views/shopping.js', 'js/views/calendar.js', 'js/views/discover.js', 'js/views/favorites.js', 'js/views/profile.js',

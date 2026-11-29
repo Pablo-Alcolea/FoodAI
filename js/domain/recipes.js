@@ -3,6 +3,7 @@
 import { RECIPES, ingredientInfo } from './catalog.js';
 import { missingIngredients, usesExpiring } from './fridge.js';
 import { levelOf } from './stats.js';
+import { goalScore } from './health.js';
 import { addDays, todayISO } from '../lib/dates.js';
 import { norm } from '../lib/utils.js';
 
@@ -29,15 +30,16 @@ export function lastCooked(history) {
 /**
  * Suggestions for the home screen:
  * fits your diet and level, not cooked in the last 2 days,
- * fewest missing ingredients first, then the ones that use food about to expire.
+ * fewest missing ingredients first, then the ones that use food about to expire,
+ * then the healthiest for the person's goal.
  */
 export function suggestRecipes(data, limit = 6) {
   const lvl = levelOf(data.xp);
   const recent = recentlyCooked(data.history);
   return RECIPES
     .filter((r) => r.level <= lvl && fitsDiet(r, data.profile.diet) && !recent.has(r.id))
-    .map((r) => ({ r, missing: missingIngredients(r, data.fridge).length, expiring: usesExpiring(r, data.fridge) }))
-    .sort((a, b) => a.missing - b.missing || b.expiring - a.expiring)
+    .map((r) => ({ r, missing: missingIngredients(r, data.fridge).length, expiring: usesExpiring(r, data.fridge), health: goalScore(r, data.profile) }))
+    .sort((a, b) => a.missing - b.missing || b.expiring - a.expiring || b.health - a.health)
     .slice(0, limit)
     .map((x) => x.r);
 }

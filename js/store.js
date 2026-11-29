@@ -10,7 +10,8 @@ import { currentMonth } from './lib/dates.js';
 export function emptyData() {
   return {
     version: 1,
-    profile: { name: '', diet: 'omni', goal: 'maintain', tracker: true },
+    // height (cm), weight (kg) and age are optional: with them the daily targets are personal.
+    profile: { name: '', diet: 'omni', goal: 'maintain', tracker: true, height: null, weight: null, age: null, sex: 'other', activity: 'medium' },
     fridge: [],      // { id, name, category, qty, unit, expires, basic, addedAt }
     shopping: [],    // { id, name, qty, unit, done }
     favorites: [],   // recipe ids
@@ -42,6 +43,8 @@ export const ui = {
   scan: { mode: 'fridge', status: 'idle', items: [], preview: null, error: null },
   fridgeForm: false,
   confirmReset: false,
+  photoOpen: null,              // recipeId whose photo is expanded in the recipe screen
+  body: null,                   // profile body form being typed: { height, weight, age }
   discover: { q: '', protein: false, lowCarb: false, quick: false, have: false, level: 0 },
   calMonth: currentMonth(),
   calDay: null

@@ -1,11 +1,12 @@
 import { data, ui, commit, setUI, replaceData, toast } from '../store.js';
-import { click, submit, change, formValues } from '../lib/dom.js';
+import { click, submit, change, input, formValues } from '../lib/dom.js';
 import { esc } from '../lib/utils.js';
 import { todayISO } from '../lib/dates.js';
 import { icon } from '../ui/icons.js';
 import { chip } from '../ui/components.js';
 import { navigate } from '../router.js';
 import { LEVELS, GOALS, levelProgress, currentStreak, totalsOn, weekKcal } from '../domain/stats.js';
+import { personalTargets, hasBody, ACTIVITY, SEX } from '../domain/health.js';
 import { demoData } from '../domain/demo.js';
 import { emptyData } from '../store.js';
 
@@ -31,6 +32,52 @@ async function importData(event) {
   }
 }
 
+const BODY_LIMITS = { height: [120, 230], weight: [30, 250], age: [12, 100] };
+
+function readBody(form) {
+  const v = formValues(form);
+  const out = {};
+  for (const [key, [min, max]] of Object.entries(BODY_LIMITS)) {
+    const raw = String(v[key] ?? '').trim().replace(',', '.');
+    if (!raw) { out[key] = null; continue; }
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n < min || n > max) return { error: `Check the ${key}: it should be between ${min} and ${max}.` };
+    out[key] = Math.round(n);
+  }
+  return out;
+}
+
+function saveBody(form) {
+  const body = readBody(form);
+  if (body.error) { toast(body.error); return; }
+  ui.body = null;
+  commit((d) => Object.assign(d.profile, body));
+  toast(body.height && body.weight ? 'Saved. Your targets are now personal.' : 'Saved');
+}
+
+/** Body form: what you type is kept in ui.body so the chips can re-render without losing it. */
+function bodyPanel(p, goal) {
+  const val = (k) => esc(String((ui.body && k in ui.body ? ui.body[k] : p[k]) ?? ''));
+  const field = (k, label, unit) => `<label class="field small" for="body-${k}">${label} (${unit})
+    <input id="body-${k}" name="${k}" inputmode="numeric" value="${val(k)}" autocomplete="off"></label>`;
+  return `<div class="panel" style="grid-column:1/-1">
+    <h2>About you</h2>
+    <p class="muted" style="margin:-6px 0 12px">Optional. With your height and weight we calculate calories and protein for you, not for an average person.</p>
+    <form class="addform" style="margin-bottom:12px" ${submit((e, form) => saveBody(form))}
+      ${input((e) => { ui.body = { ...(ui.body || {}), [e.target.name]: e.target.value }; })}>
+      <div class="fields">${field('height', 'Height', 'cm')}${field('weight', 'Weight', 'kg')}${field('age', 'Age', 'years')}</div>
+      <div><button class="btn" type="submit">Save</button></div>
+    </form>
+    <p class="flabel">Sex (used in the calorie formula)</p>
+    <div class="chips">${Object.entries(SEX).map(([v, s]) => chip(s.label, p.sex === v, () => commit((d) => { d.profile.sex = v; }))).join('')}</div>
+    <p class="flabel" style="margin-top:14px">How active are you?</p>
+    <div class="chips">${Object.entries(ACTIVITY).map(([v, a]) => chip(a.label, p.activity === v, () => commit((d) => { d.profile.activity = v; }))).join('')}</div>
+    <p class="muted" style="margin-top:12px">${goal.personal
+      ? `Your daily target: <b>${goal.kcal} kcal</b> and <b>${goal.protein} g</b> of protein. It's an estimate, not medical advice.`
+      : 'Add your height and weight to get your own daily targets.'}</p>
+  </div>`;
+}
+
 function macroRow(iconName, label, value, goal, color) {
   const pct = Math.min(100, Math.round((value / goal) * 100));
   return `<div class="mrow"><div class="lab"><span>${icon(iconName, 'i s')}${label}</span><b>${value} / ${goal} g</b></div>
@@ -40,7 +87,7 @@ function macroRow(iconName, label, value, goal, color) {
 export function profileView() {
   const p = data.profile;
   const { lvl, pct, toNext } = levelProgress(data.xp);
-  const goal = GOALS[p.goal];
+  const goal = personalTargets(p);
   const today = totalsOn(data.history, todayISO());
   const week = weekKcal(data.history);
   const streak = currentStreak(data.history);
@@ -97,11 +144,13 @@ export function profileView() {
       <div class="panel">
         <h2>Your goal</h2>
         <div class="chips">${Object.entries(GOALS).map(([v, g]) => chip(g.label, p.goal === v, () => commit((d) => { d.profile.goal = v; }))).join('')}</div>
-        <p class="muted" style="margin-top:10px">Daily target: ${goal.kcal} kcal · ${goal.protein} g protein · ${goal.carbs} g carbs · ${goal.fat} g fat</p>
+        <p class="muted" style="margin-top:10px">${goal.personal ? 'Your' : 'General'} daily target: ${goal.kcal} kcal · ${goal.protein} g protein · ${goal.carbs} g carbs · ${goal.fat} g fat</p>
         <button class="setrow" style="margin-top:14px" aria-pressed="${p.tracker}" ${click(() => commit((d) => { d.profile.tracker = !d.profile.tracker; }))}>
           <span>Macro tracker<small>Shows protein, carbs and fat on every recipe</small></span>
           <span class="switch${p.tracker ? ' on' : ''}" aria-hidden="true"><i></i></span></button>
       </div>
+
+      ${bodyPanel(p, goal)}
 
       <div class="panel" style="grid-column:1/-1">
         <h2>Your data</h2>

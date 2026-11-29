@@ -11,6 +11,7 @@ import { findRecipe } from '../domain/catalog.js';
 import { consumeRecipe } from '../domain/fridge.js';
 import { LEVELS, levelOf } from '../domain/stats.js';
 import { POINTS_PER_LEVEL } from '../config.js';
+import { isHealthy, HEALTHY_BONUS } from '../domain/health.js';
 import { portionsFor } from './recipe.js';
 
 let interval = null;
@@ -82,7 +83,8 @@ function toggleTimer(recipe) {
 function finish(recipe) {
   const portions = portionsFor(recipe.id);
   const before = levelOf(data.xp);
-  const points = POINTS_PER_LEVEL * recipe.level;
+  const healthy = isHealthy(recipe, data.profile);
+  const points = POINTS_PER_LEVEL * recipe.level + (healthy ? HEALTHY_BONUS : 0);
   let usedUp = [];
   commit((d) => {
     const result = consumeRecipe(d.fridge, recipe, portions);
@@ -101,7 +103,7 @@ function finish(recipe) {
   navigate('calendar');
   const after = levelOf(data.xp);
   if (after > before) toast(`You reached the ${LEVELS[after].name} level! New recipes unlocked.`);
-  else toast(`Well done! +${points} points.${usedUp.length ? ` Used up: ${usedUp.join(', ')}.` : ' Fridge updated.'}`);
+  else toast(`Well done! +${points} points${healthy ? ' (healthy bonus included)' : ''}.${usedUp.length ? ` Used up: ${usedUp.join(', ')}.` : ' Fridge updated.'}`);
 }
 
 export function cookView(id) {

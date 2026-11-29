@@ -7,6 +7,7 @@ import { icon, toggleIcon, DISH } from './icons.js';
 import { navigate, goBack } from '../router.js';
 import { missingIngredients } from '../domain/fridge.js';
 import { LEVELS, currentStreak, levelOf } from '../domain/stats.js';
+import { isHealthy } from '../domain/health.js';
 
 export function toggleFavorite(recipe) {
   const isFav = data.favorites.includes(recipe.id);
@@ -23,10 +24,9 @@ export function heartButton(recipe, style = '') {
     ${click(() => toggleFavorite(recipe))}>${toggleIcon('heart', fav)}</button>`;
 }
 
-export function starBadge(hasAll) {
-  return `<span class="star"><svg class="i" viewBox="0 0 24 24" role="img"
-    aria-label="${hasAll ? 'You have every ingredient' : 'Some ingredients are missing'}"
-    style="fill:${hasAll ? 'currentColor' : 'none'}"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span>`;
+/** Green badge for recipes that are a healthy choice for this person. */
+export function healthyBadge(recipe) {
+  return isHealthy(recipe, data.profile) ? `<span class="htag">${icon('leaf', 'i s')}Healthy choice</span>` : '';
 }
 
 export function macrosRow(n) {
@@ -63,7 +63,6 @@ export function recipeCard(recipe, { macros = true } = {}) {
       <div class="ph" style="background:${recipe.tint}">
         ${DISH}
         ${recipePhoto(recipe)}
-        ${starBadge(!missing.length)}
         ${locked ? `<span class="lock">${icon('lock', 'i s')}${LEVELS[recipe.level].name} level</span>` : ''}
       </div>
       <div class="cbody">
@@ -73,6 +72,7 @@ export function recipeCard(recipe, { macros = true } = {}) {
           <span>${icon('hat', 'i s')}${LEVELS[recipe.level].name}</span>
           <span>${recipe.nutrition.kcal} kcal</span>
         </div>
+        ${healthyBadge(recipe)}
         ${macros && data.profile.tracker ? macrosRow(recipe.nutrition) : ''}
         ${matchText(missing)}
       </div>
