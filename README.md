@@ -9,7 +9,7 @@ Built with **HTML, CSS, and vanilla JavaScript** (ES modules). No installation o
 ### Option A: from the terminal
 
 ```bash
-cd ~/foodIA
+cd ~/FoodAI
 python3 -m http.server 8000
 ```
 
@@ -19,7 +19,7 @@ Open **http://localhost:8000** in your browser. Press `Ctrl + C` to stop the ser
 
 ### Option B: from VS Code
 
-1. Open the project folder: `code ~/foodIA` (or use **File → Open Folder**).
+1. Open the project folder: `code ~/FoodAI` (or use **File → Open Folder**).
 2. Install the **Live Server** extension; VS Code will suggest it when you open the folder.
 3. Right-click `index.html` and select **Open with Live Server**. The page reloads whenever you save a file.
 
@@ -56,7 +56,7 @@ On a phone, the camera button opens the camera. Offline mode does not work over 
 ## Project structure
 
 ```
-foodIA/
+FoodAI/
 ├── index.html              ← single-page app; loads CSS and js/main.js
 ├── manifest.webmanifest    ← installable app metadata
 ├── sw.js                   ← service worker (offline support)
@@ -153,7 +153,7 @@ Nothing else needs to change: `js/services/recognition.js` already makes the req
 From the project folder, run:
 
 ```bash
-cd ~/foodIA
+cd ~/FoodAI
 git status
 git add .
 git commit -m "Describe changes"
