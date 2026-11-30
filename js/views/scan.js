@@ -58,7 +58,7 @@ function syncForm() {
 function confirm() {
   syncForm();
   const chosen = ui.scan.items.filter((i) => i.keep && i.name.trim());
-  if (!chosen.length) { toast('Choose at least one item'); return; }
+  if (!chosen.length) { toast('Pick at least one item. An empty fridge is not the goal.'); return; }
   commit((d) => { d.fridge = addItems(d.fridge, chosen); });
   resetScan();
   navigate('fridge');
@@ -108,7 +108,7 @@ export function scanView() {
   if (s.status === 'idle') {
     side = `<p class="muted">After you take the photo you'll see what we recognised here. You can fix anything before it goes into your fridge.</p>`;
   } else if (s.status === 'working') {
-    side = '<p class="muted" aria-live="polite">Looking at your photo…</p>';
+    side = '<p class="muted" aria-live="polite">Looking at your photo… squinting a bit.</p>';
   } else if (s.status === 'error') {
     side = `<div class="note warn">${icon('alert', 'i s')}<span>${esc(s.error)}</span></div><p class="muted">Try another photo, or add items by hand from the fridge.</p>`;
   } else {

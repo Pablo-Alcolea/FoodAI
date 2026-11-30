@@ -11,7 +11,7 @@ export function emptyData() {
   return {
     version: 1,
     // height (cm), weight (kg) and age are optional: with them the daily targets are personal.
-    profile: { name: '', diet: 'omni', goal: 'maintain', tracker: true, height: null, weight: null, age: null, sex: 'other', activity: 'medium' },
+    profile: { name: '', diet: 'omni', goal: 'maintain', tracker: true, height: null, weight: null, age: null, sex: 'other', activity: 'medium', theme: 'light' },
     fridge: [],      // { id, name, category, qty, unit, expires, basic, addedAt }
     shopping: [],    // { id, name, qty, unit, done }
     favorites: [],   // recipe ids
@@ -44,8 +44,12 @@ export const ui = {
   fridgeForm: false,
   confirmReset: false,
   photoOpen: null,              // recipeId whose photo is expanded in the recipe screen
-  body: null,                   // profile body form being typed: { height, weight, age }
-  discover: { q: '', protein: false, lowCarb: false, quick: false, have: false, level: 0 },
+  discover: { q: '', protein: false, lowCarb: false, quick: false, have: false, level: 0, meal: '', type: '' },
+  meal: null,                   // home meal tab; null = pick one from the time of day
+  filtersOpen: false,           // Discover: filter panel expanded
+  draft: null,                  // profile edits not saved yet: { name, diet, goal, height, weight, age, sex, activity }
+  swaps: [],                    // home suggestions swapped by the person: [{ from, to }]
+  swappedIn: null,              // recipe id that just came in, to animate its card once
   calMonth: currentMonth(),
   calDay: null
 };
@@ -69,10 +73,13 @@ export function commit(mutator) {
   emit();
 }
 
-/** Replace all saved data (reset, import, demo). */
+/** Replace all saved data (reset, import, demo). The light/dark choice belongs to this device, so it stays. */
 export function replaceData(next) {
+  const theme = data.profile?.theme || 'light';
   Object.keys(data).forEach((k) => delete data[k]);
   Object.assign(data, next);
+  if (data.profile) data.profile = { ...data.profile, theme };
+  ui.draft = null; // unsaved profile edits belong to the old data
   save();
   emit();
 }

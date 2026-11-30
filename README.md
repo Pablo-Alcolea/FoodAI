@@ -93,6 +93,7 @@ Add an object to `data/recipes.json`:
 ```json
 {
   "id": "my-recipe", "name": "My recipe", "minutes": 15, "level": 1, "tint": "#F4DFA8",
+  "meals": ["lunch", "dinner"], "types": ["pasta", "lunchbox"],
   "nutrition": { "kcal": 400, "protein": 20, "carbs": 40, "fat": 15 },
   "ingredients": [ { "name": "Eggs", "qty": 2, "unit": "pcs" }, { "name": "Salt" } ],
   "steps": [ { "text": "Do this." }, { "text": "Wait.", "timer": 300 } ]
@@ -103,6 +104,8 @@ Add an object to `data/recipes.json`:
 - Ingredients without `qty` (such as salt and spices) are not deducted from the fridge.
 - `timer` is in seconds.
 - `level` can be 1 (Beginner), 2 (Home cook), or 3 (Chef).
+- `meals` decides which home tab shows the recipe: `breakfast`, `lunch`, `dinner` and/or `snack`. Without it, the recipe counts as lunch and dinner.
+- `types` are the dish filters in Discover: `spoon` (soups & stews), `pasta`, `rice`, `salad`, `handheld` (wraps & toasties), `eggs`, `fish`, `oven`, `sweet`, `baking` and `lunchbox`. The labels live in `TYPES` in `js/domain/recipes.js`; add a new type there first.
 
 ### Recipe photos
 

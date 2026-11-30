@@ -36,7 +36,7 @@ function suggestions() {
 
 function moveBoughtToFridge() {
   const bought = data.shopping.filter((s) => s.done);
-  if (!bought.length) { toast('Tick what you bought first'); return; }
+  if (!bought.length) { toast('Tick what you bought first. We trust you, but not that much.'); return; }
   commit((d) => {
     d.fridge = addItems(d.fridge, bought.map((s) => {
       const info = ingredientInfo(s.name);
@@ -44,7 +44,7 @@ function moveBoughtToFridge() {
     }));
     d.shopping = d.shopping.filter((s) => !s.done);
   });
-  toast(`${bought.length} ${bought.length === 1 ? 'item' : 'items'} moved to your fridge`);
+  toast(`${bought.length} ${bought.length === 1 ? 'item' : 'items'} moved to your fridge. Fridge Tetris: complete.`);
 }
 
 export function shoppingView() {
@@ -83,7 +83,7 @@ export function shoppingView() {
             <span class="txt"><b>${esc(s.name)}</b><span>${formatQty(s.qty, s.unit)}</span></span>
             <button class="mini" aria-label="Remove ${esc(s.name)} from the list" ${click(() => commit((d) => { d.shopping = d.shopping.filter((x) => x.id !== s.id); }))}>${icon('trash')}</button>
           </li>`).join('')}</ul>`
-        : `<div style="margin-top:16px">${emptyState('cart', 'Your shopping list is empty.')}</div>`}
+        : `<div style="margin-top:16px">${emptyState('cart', 'Your shopping list is empty. Either you have everything or you are in denial.')}</div>`}
       </div>
       <aside class="side"><div class="panel">
         <h2>Suggestions</h2>

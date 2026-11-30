@@ -36,12 +36,12 @@ export function calendarView() {
         ${r ? `<button class="btn" ${click(() => navigate(`recipe/${r.id}`))}>Make it again</button>` : ''}</div>`;
     }).join('');
   } else if (sel === today) {
-    info = `<h2>You haven't cooked yet today</h2><p class="muted" style="margin-bottom:14px">Cook something today to keep your streak growing.</p>
+    info = `<h2>You haven't cooked yet today</h2><p class="muted" style="margin-bottom:14px">Cook something today and the flame keeps burning.</p>
       <button class="btn primary" ${click(() => navigate('home'))}>See possible recipes</button>`;
   } else if (sel < today) {
-    info = '<h2>No cooking this day</h2><p class="muted">No problem: what matters is getting back in the kitchen.</p>';
+    info = '<h2>No cooking this day</h2><p class="muted">Happens to the best of us. What matters is getting back in the kitchen.</p>';
   } else {
-    info = "<h2>This day hasn't come yet</h2><p class=\"muted\">What you cook will show up here.</p>";
+    info = "<h2>This day hasn't come yet</h2><p class=\"muted\">We are good, but we can't see the future. What you cook will show up here.</p>";
   }
 
   return `<section aria-labelledby="h-cal">
@@ -51,7 +51,7 @@ export function calendarView() {
         <div class="streakcard">
           <span class="flamebig">${icon('flame')}</span>
           <div style="flex:1 1 200px"><p class="streaknum">${streak} ${streak === 1 ? 'day' : 'days'}</p>
-            <p style="font-weight:600;color:#7A3A06;margin-top:4px">${doneToday ? 'You already cooked today! Come back tomorrow to keep it going.' : `Cook today to reach ${streak + 1} ${streak + 1 === 1 ? 'day' : 'days'}.`}</p></div>
+            <p class="streakline">${doneToday ? 'You already cooked today! Come back tomorrow to keep it going.' : `Cook today to reach ${streak + 1} ${streak + 1 === 1 ? 'day' : 'days'}.`}</p></div>
           ${doneToday ? '' : `<button class="btn dark" ${click(() => navigate('home'))}>Cook today</button>`}
         </div>
         <div class="panel" style="margin-top:20px">

@@ -13,7 +13,7 @@ function updateItem(id, patch) {
 
 function removeItem(item) {
   commit((d) => { d.fridge = d.fridge.filter((i) => i.id !== item.id); });
-  toast(`${item.name} removed from your fridge`);
+  toast(`${item.name} removed. Gone, but not forgotten.`);
 }
 
 function changeQty(item, direction) {
@@ -26,7 +26,7 @@ function changeQty(item, direction) {
 function addFromForm(event, form) {
   const v = formValues(form);
   const name = (v.name || '').trim();
-  if (!name) { toast('Write the name of the ingredient'); return; }
+  if (!name) { toast('The ingredient needs a name. Even "mystery jar" works.'); return; }
   const info = ingredientInfo(name);
   commit((d) => {
     d.fridge = addItems(d.fridge, [{
@@ -79,7 +79,7 @@ function itemCard(item) {
       <button class="mini" aria-label="More ${esc(item.name)}" ${click(() => changeQty(item, 1))}>${icon('plus', 'i s')}</button>
     </div>` : '<span class="qty">Quantity not set</span>'}
     ${flag ? `<span class="expb${exp.level === 'expired' ? ' bad' : ''}">${exp.text}</span>` : exp ? `<span class="qty">${exp.text}</span>` : ''}
-    ${isLow(item) ? '<span class="qty" style="color:#9A4508;font-weight:600">Running low</span>' : ''}
+    ${isLow(item) ? '<span class="qty low">Running low</span>' : ''}
   </div>`;
 }
 
@@ -106,8 +106,8 @@ export function fridgeView() {
         ${groups.length ? groups.map((g) => `
           <div class="ghead"><h2>${g.title}</h2><span class="count">${g.items.length}</span></div>
           <div class="items">${g.items.slice().sort(byExpiry).map(itemCard).join('')}</div>`).join('')
-        : emptyState('fridge', 'Your fridge is empty.', `<button class="btn primary" ${click(() => navigate('scan'))}>${icon('camera')}Scan</button><button class="btn" ${click(() => setUI({ fridgeForm: true }))}>${icon('plus')}Add by hand</button>`)}
-        <p class="muted" style="margin-top:18px;display:flex;gap:8px;align-items:center">${icon('star', 'i s', 'fill:#B07800;color:#B07800')}Star what you always have (oil, salt, rice…). Basics are never removed when you cook.</p>
+        : emptyState('fridge', 'Your fridge is empty. Very minimalist, not very edible.', `<button class="btn primary" ${click(() => navigate('scan'))}>${icon('camera')}Scan</button><button class="btn" ${click(() => setUI({ fridgeForm: true }))}>${icon('plus')}Add by hand</button>`)}
+        <p class="muted" style="margin-top:18px;display:flex;gap:8px;align-items:center">${icon('star', 'i s', 'fill:var(--star);color:var(--star)')}Star what you always have (oil, salt, rice…). Basics are never removed when you cook.</p>
       </div>
       <aside class="side"><div class="panel">
         <h2 style="display:flex;align-items:center;gap:10px">${icon('cart')}Shopping list</h2>

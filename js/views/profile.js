@@ -1,5 +1,5 @@
-import { data, ui, commit, setUI, replaceData, toast } from '../store.js';
-import { click, submit, change, input, formValues } from '../lib/dom.js';
+import { data, ui, commit, setUI, refresh, replaceData, toast } from '../store.js';
+import { click, submit, change, input } from '../lib/dom.js';
 import { esc } from '../lib/utils.js';
 import { todayISO } from '../lib/dates.js';
 import { icon } from '../ui/icons.js';
@@ -9,6 +9,7 @@ import { LEVELS, GOALS, levelProgress, currentStreak, totalsOn, weekKcal } from 
 import { personalTargets, hasBody, ACTIVITY, SEX } from '../domain/health.js';
 import { demoData } from '../domain/demo.js';
 import { emptyData } from '../store.js';
+import { THEMES, applyTheme } from '../ui/theme.js';
 
 function exportData() {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -32,49 +33,93 @@ async function importData(event) {
   }
 }
 
+// ---- Profile details: everything is a draft (ui.draft) until "Save changes". ----
+// The macro tracker switch and the light/dark theme are settings and still apply at once.
+
+const DRAFT_KEYS = ['name', 'diet', 'goal', 'height', 'weight', 'age', 'sex', 'activity'];
 const BODY_LIMITS = { height: [120, 230], weight: [30, 250], age: [12, 100] };
 
-function readBody(form) {
-  const v = formValues(form);
-  const out = {};
-  for (const [key, [min, max]] of Object.entries(BODY_LIMITS)) {
-    const raw = String(v[key] ?? '').trim().replace(',', '.');
-    if (!raw) { out[key] = null; continue; }
-    const n = Number(raw);
-    if (!Number.isFinite(n) || n < min || n > max) return { error: `Check the ${key}: it should be between ${min} and ${max}.` };
-    out[key] = Math.round(n);
+/** Current value of a profile field: the unsaved edit if there is one, otherwise the saved value. */
+function val(key) {
+  return ui.draft && key in ui.draft ? ui.draft[key] : data.profile[key];
+}
+
+function isDirty() {
+  return !!ui.draft && DRAFT_KEYS.some((k) => k in ui.draft && String(ui.draft[k] ?? '').trim() !== String(data.profile[k] ?? ''));
+}
+
+/** Chips: change the draft and re-render to show the new selection. */
+function setDraft(key, value) {
+  setUI({ draft: { ...(ui.draft || {}), [key]: value } });
+}
+
+/** Text fields: keep what is typed without re-rendering, except the first time, to show the save bar. */
+function typeDraft(e) {
+  if (!e.target.name) return;
+  const wasDirty = isDirty();
+  ui.draft = { ...(ui.draft || {}), [e.target.name]: e.target.value };
+  if (wasDirty !== isDirty()) refresh();
+}
+
+function readNumber(key) {
+  const raw = String(val(key) ?? '').trim().replace(',', '.');
+  if (!raw) return { value: null };
+  const n = Number(raw);
+  const [min, max] = BODY_LIMITS[key];
+  if (!Number.isFinite(n) || n < min || n > max) return { error: `Check the ${key}: it should be between ${min} and ${max}.` };
+  return { value: Math.round(n) };
+}
+
+function saveProfile() {
+  if (!isDirty()) { toast('Nothing new to save.'); return; }
+  const body = {};
+  for (const key of Object.keys(BODY_LIMITS)) {
+    const r = readNumber(key);
+    if (r.error) { toast(r.error); document.getElementById(`body-${key}`)?.focus(); return; }
+    body[key] = r.value;
   }
-  return out;
+  const hadTargets = hasBody(data.profile);
+  const next = { name: String(val('name') ?? '').trim(), diet: val('diet'), goal: val('goal'), sex: val('sex'), activity: val('activity'), ...body };
+  ui.draft = null;
+  commit((d) => Object.assign(d.profile, next));
+  toast(!hadTargets && hasBody(data.profile) ? 'Saved. Your targets are now personal.' : 'Profile saved.');
 }
 
-function saveBody(form) {
-  const body = readBody(form);
-  if (body.error) { toast(body.error); return; }
-  ui.body = null;
-  commit((d) => Object.assign(d.profile, body));
-  toast(body.height && body.weight ? 'Saved. Your targets are now personal.' : 'Saved');
+function discardProfile() {
+  setUI({ draft: null });
+  toast('Changes discarded.');
 }
 
-/** Body form: what you type is kept in ui.body so the chips can re-render without losing it. */
-function bodyPanel(p, goal) {
-  const val = (k) => esc(String((ui.body && k in ui.body ? ui.body[k] : p[k]) ?? ''));
+/** Body form. Enter in any field saves the whole profile. */
+function bodyPanel(goal) {
   const field = (k, label, unit) => `<label class="field small" for="body-${k}">${label} (${unit})
-    <input id="body-${k}" name="${k}" inputmode="numeric" value="${val(k)}" autocomplete="off"></label>`;
+    <input id="body-${k}" name="${k}" inputmode="numeric" value="${esc(String(val(k) ?? ''))}" autocomplete="off"></label>`;
   return `<div class="panel" style="grid-column:1/-1">
     <h2>About you</h2>
     <p class="muted" style="margin:-6px 0 12px">Optional. With your height and weight we calculate calories and protein for you, not for an average person.</p>
-    <form class="addform" style="margin-bottom:12px" ${submit((e, form) => saveBody(form))}
-      ${input((e) => { ui.body = { ...(ui.body || {}), [e.target.name]: e.target.value }; })}>
+    <form class="addform" style="margin-bottom:12px" ${submit(saveProfile)} ${input(typeDraft)}>
       <div class="fields">${field('height', 'Height', 'cm')}${field('weight', 'Weight', 'kg')}${field('age', 'Age', 'years')}</div>
-      <div><button class="btn" type="submit">Save</button></div>
+      <button class="sr" type="submit" tabindex="-1">Save changes</button>
     </form>
     <p class="flabel">Sex (used in the calorie formula)</p>
-    <div class="chips">${Object.entries(SEX).map(([v, s]) => chip(s.label, p.sex === v, () => commit((d) => { d.profile.sex = v; }))).join('')}</div>
+    <div class="chips">${Object.entries(SEX).map(([v, s]) => chip(s.label, val('sex') === v, () => setDraft('sex', v))).join('')}</div>
     <p class="flabel" style="margin-top:14px">How active are you?</p>
-    <div class="chips">${Object.entries(ACTIVITY).map(([v, a]) => chip(a.label, p.activity === v, () => commit((d) => { d.profile.activity = v; }))).join('')}</div>
+    <div class="chips">${Object.entries(ACTIVITY).map(([v, a]) => chip(a.label, val('activity') === v, () => setDraft('activity', v))).join('')}</div>
     <p class="muted" style="margin-top:12px">${goal.personal
       ? `Your daily target: <b>${goal.kcal} kcal</b> and <b>${goal.protein} g</b> of protein. It's an estimate, not medical advice.`
       : 'Add your height and weight to get your own daily targets.'}</p>
+  </div>`;
+}
+
+/** Save / Discard. Sticky at the top while there are unsaved changes, and always at the end of the form. */
+function saveBar(dirty, sticky) {
+  if (sticky && !dirty) return '';
+  return `<div class="${sticky ? 'savebar' : 'saverow'}"${sticky ? ' role="region" aria-label="Unsaved changes"' : ''}>
+    ${dirty ? `<span class="savenote">${icon('alert', 'i s')}You have unsaved changes</span>` : '<span class="muted">All changes saved.</span>'}
+    <div class="actions">
+      ${dirty ? `<button class="btn ghost" ${click(discardProfile)}>Discard</button>` : ''}
+      <button class="btn primary" ${dirty ? '' : 'disabled'} ${click(saveProfile)}>${icon('check')}Save changes</button>
+    </div>
   </div>`;
 }
 
@@ -91,18 +136,19 @@ export function profileView() {
   const today = totalsOn(data.history, todayISO());
   const week = weekKcal(data.history);
   const streak = currentStreak(data.history);
-  const initial = (p.name || 'You').charAt(0).toUpperCase();
+  const initial = (String(val('name') || '') || 'You').charAt(0).toUpperCase();
+  const dirty = isDirty();
   const max = Math.max(goal.kcal, ...week.map((w) => w.kcal));
 
   return `<section aria-labelledby="h-prof">
     <h1 id="h-prof" class="sr">Your profile</h1>
+    ${saveBar(dirty, true)}
     <div class="headrow" style="align-items:center">
       <div style="display:flex;align-items:center;gap:16px">
         <span class="avatar" aria-hidden="true">${esc(initial)}</span>
-        <form class="namefield" ${submit((e, form) => { const v = formValues(form); commit((d) => { d.profile.name = v.name.trim(); }); toast('Name saved'); })}>
+        <form class="namefield" ${submit(saveProfile)} ${input(typeDraft)}>
           <label class="sr" for="profile-name">Your name</label>
-          <input id="profile-name" name="name" value="${esc(p.name)}" placeholder="Your name" autocomplete="given-name">
-          <button class="btn ghost" type="submit">Save</button>
+          <input id="profile-name" name="name" value="${esc(String(val('name') ?? ''))}" placeholder="Your name" autocomplete="given-name">
         </form>
       </div>
       <button class="pill" ${click(() => navigate('calendar'))}>${icon('flame')}${streak}-day streak</button>
@@ -115,8 +161,8 @@ export function profileView() {
           <div><p class="eyebrow" style="margin:0">Your cooking level</p><h2 style="margin:0">${LEVELS[lvl].name}</h2></div>
           <span class="count" style="margin-left:auto">${data.xp} points</span>
         </div>
-        <div class="bar" style="margin-top:14px" role="progressbar" aria-label="Progress to the next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%;background:#2E7D4F"></div></div>
-        <p class="muted" style="margin-top:8px">${lvl < 3 ? `${toNext} more points to reach ${LEVELS[lvl + 1].name}.` : 'You reached the top level. You are a chef!'}</p>
+        <div class="bar" style="margin-top:14px" role="progressbar" aria-label="Progress to the next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%;background:var(--accent)"></div></div>
+        <p class="muted" style="margin-top:8px">${lvl < 3 ? `${toNext} more points to reach ${LEVELS[lvl + 1].name}.` : 'Top level reached. You are a chef. Put it on your CV.'}</p>
         <div class="lvls">${[1, 2, 3].map((n) => `<div class="lv${n < lvl ? ' done' : n === lvl ? ' cur' : ''}"><span>${LEVELS[n].name}</span>
           <small>${n < lvl ? 'Completed' : `${n === lvl ? 'Your level' : 'Locked'} · ${LEVELS[n].desc}`}</small></div>`).join('')}</div>
         <p class="muted" style="margin-top:14px">Every recipe you finish earns points. When you level up, harder recipes unlock.</p>
@@ -125,9 +171,9 @@ export function profileView() {
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">Today's macros</h2><span class="count">${today.kcal} / ${goal.kcal} kcal</span></div>
         ${p.tracker ? `
-          ${macroRow('egg', 'Protein', today.protein, goal.protein, '#2E7D4F')}
-          ${macroRow('cube', 'Carbs', today.carbs, goal.carbs, '#B5520B')}
-          ${macroRow('drop', 'Fat', today.fat, goal.fat, '#3B6EA8')}
+          ${macroRow('egg', 'Protein', today.protein, goal.protein, 'var(--green)')}
+          ${macroRow('cube', 'Carbs', today.carbs, goal.carbs, 'var(--orange)')}
+          ${macroRow('drop', 'Fat', today.fat, goal.fat, 'var(--blue)')}
           <p class="flabel" style="margin-top:22px">This week (kcal from FoodAI meals)</p>
           <div class="week">${week.map((w) => `<div class="wcol"><span class="wval">${w.kcal || ''}</span>
             <div class="wbar${w.isToday ? ' today' : ''}" style="height:${w.kcal ? Math.max(6, Math.round((w.kcal / max) * 120)) : 2}px"></div>
@@ -137,20 +183,28 @@ export function profileView() {
 
       <div class="panel">
         <h2>Your diet</h2>
-        <div class="chips">${[['omni', 'I eat everything'], ['vegetarian', 'Vegetarian'], ['vegan', 'Vegan']].map(([v, l]) => chip(l, p.diet === v, () => commit((d) => { d.profile.diet = v; }))).join('')}</div>
+        <div class="chips">${[['omni', 'I eat everything'], ['vegetarian', 'Vegetarian'], ['vegan', 'Vegan']].map(([v, l]) => chip(l, val('diet') === v, () => setDraft('diet', v))).join('')}</div>
         <p class="muted" style="margin-top:10px">We only suggest recipes that fit your diet.</p>
       </div>
 
       <div class="panel">
         <h2>Your goal</h2>
-        <div class="chips">${Object.entries(GOALS).map(([v, g]) => chip(g.label, p.goal === v, () => commit((d) => { d.profile.goal = v; }))).join('')}</div>
+        <div class="chips">${Object.entries(GOALS).map(([v, g]) => chip(g.label, val('goal') === v, () => setDraft('goal', v))).join('')}</div>
         <p class="muted" style="margin-top:10px">${goal.personal ? 'Your' : 'General'} daily target: ${goal.kcal} kcal · ${goal.protein} g protein · ${goal.carbs} g carbs · ${goal.fat} g fat</p>
         <button class="setrow" style="margin-top:14px" aria-pressed="${p.tracker}" ${click(() => commit((d) => { d.profile.tracker = !d.profile.tracker; }))}>
           <span>Macro tracker<small>Shows protein, carbs and fat on every recipe</small></span>
           <span class="switch${p.tracker ? ' on' : ''}" aria-hidden="true"><i></i></span></button>
       </div>
 
-      ${bodyPanel(p, goal)}
+      ${bodyPanel(goal)}
+
+      <div style="grid-column:1/-1">${saveBar(dirty, false)}</div>
+
+      <div class="panel" style="grid-column:1/-1">
+        <h2>Appearance</h2>
+        <div class="chips">${Object.entries(THEMES).map(([v, l]) => chip(l, (p.theme || 'light') === v, () => { applyTheme(v); commit((d) => { d.profile.theme = v; }); })).join('')}</div>
+        <p class="muted" style="margin-top:10px">Dark mode is easier on the eyes at night, and on 2 am snack runs.</p>
+      </div>
 
       <div class="panel" style="grid-column:1/-1">
         <h2>Your data</h2>
@@ -161,7 +215,7 @@ export function profileView() {
           <button class="btn" ${click(() => { replaceData(demoData(p.name || 'Alex')); toast('Demo data loaded'); })}>Load demo data</button>
           ${ui.confirmReset
             ? `<span class="confirm">Delete everything?
-                <button class="btn danger" ${click(() => { replaceData(emptyData()); setUI({ confirmReset: false }); toast('All data deleted'); navigate('home'); })}>Yes, delete</button>
+                <button class="btn danger" ${click(() => { replaceData(emptyData()); setUI({ confirmReset: false }); toast('All data deleted. A fresh start, like a clean fridge.'); navigate('home'); })}>Yes, delete</button>
                 <button class="btn ghost" ${click(() => setUI({ confirmReset: false }))}>Cancel</button></span>`
             : `<button class="btn ghost" ${click(() => setUI({ confirmReset: true }))}>${icon('trash')}Delete all data</button>`}
         </div>

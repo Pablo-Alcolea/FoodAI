@@ -63,5 +63,12 @@
   { "name": "Paprika", "category": "pantry", "unit": "g", "kind": "plant", "shelfDays": 365 },
   { "name": "Oregano", "category": "pantry", "unit": "g", "kind": "plant", "shelfDays": 365 },
   { "name": "Black pepper", "category": "pantry", "unit": "g", "kind": "plant", "shelfDays": 3650 },
-  { "name": "Cinnamon", "category": "pantry", "unit": "g", "kind": "plant", "shelfDays": 365 }
+  { "name": "Cinnamon", "category": "pantry", "unit": "g", "kind": "plant", "shelfDays": 365 },
+  { "name": "Apples", "category": "veg", "unit": "pcs", "kind": "plant", "shelfDays": 30 },
+  { "name": "Lettuce", "category": "veg", "unit": "g", "kind": "plant", "shelfDays": 6 },
+  { "name": "Cod", "category": "protein", "unit": "g", "kind": "fish", "shelfDays": 2 },
+  { "name": "Baking powder", "category": "pantry", "unit": "g", "kind": "plant", "shelfDays": 365 },
+  { "name": "Dark chocolate", "category": "pantry", "unit": "g", "kind": "plant", "shelfDays": 365 },
+  { "name": "Raisins", "category": "pantry", "unit": "g", "kind": "plant", "shelfDays": 365 },
+  { "name": "Vinegar", "category": "pantry", "unit": "ml", "kind": "plant", "shelfDays": 730 }
 ]

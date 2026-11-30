@@ -25,7 +25,7 @@ function addMissingToShopping(recipe, missing, portions) {
       d.shopping.push({ id: uid(), name: ing.name, qty: ing.qty != null ? ing.qty * portions : null, unit: ing.unit || null, done: false });
     });
   });
-  toast('Missing items added to your shopping list');
+  toast('Added to your shopping list. Future you says thanks.');
 }
 
 function startCookingButton(recipe, locked) {
@@ -140,7 +140,6 @@ export function recipeView(id) {
           <h2>How to make it</h2>
           <ol class="steps">${recipe.steps.map((s) => `<li>${esc(s.text)}</li>`).join('')}</ol>
         </div>
-        ${locked ? '' : startCookingButton(recipe, false)}
       </div>
     </div>
   </section>`;

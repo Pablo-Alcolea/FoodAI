@@ -1,6 +1,7 @@
 [
   {
     "id": "spanish-omelette", "name": "Quick Spanish omelette", "minutes": 20, "level": 1, "tint": "#F4DFA8",
+    "meals": ["lunch", "dinner", "snack"], "types": ["eggs"],
     "nutrition": { "kcal": 410, "protein": 18, "carbs": 32, "fat": 22 },
     "image": "assets/recipes/spanish-omelette.webp",
     "credit": { "author": "Juan Emilio Prades Bel", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:Tortilla_espa%C3%B1ola_con_patatas_y_cebolla.jpg" },
@@ -21,6 +22,7 @@
   },
   {
     "id": "fried-rice", "name": "Veggie fried rice with egg", "minutes": 20, "level": 1, "tint": "#E8DCC0",
+    "meals": ["lunch", "dinner"], "types": ["rice"],
     "nutrition": { "kcal": 520, "protein": 17, "carbs": 78, "fat": 14 },
     "image": "assets/recipes/fried-rice.webp",
     "credit": { "author": "Kakei.R", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:Eggs_and_Green_peppers_fried_rice_(9123923411).jpg" },
@@ -42,6 +44,7 @@
   },
   {
     "id": "quesadillas", "name": "Chicken and cheese quesadillas", "minutes": 15, "level": 1, "tint": "#F1CDA4",
+    "meals": ["lunch", "dinner", "snack"], "types": ["handheld"],
     "nutrition": { "kcal": 610, "protein": 38, "carbs": 48, "fat": 28 },
     "image": "assets/recipes/quesadillas.webp",
     "credit": { "author": "Famartin", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:2019-02-25_19_29_02_Chicken_quesadilla_at_the_Applebee%27s_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg" },
@@ -61,6 +64,7 @@
   },
   {
     "id": "zucchini-soup", "name": "Creamy zucchini soup", "minutes": 30, "level": 1, "tint": "#CFE3B9",
+    "meals": ["lunch", "dinner"], "types": ["spoon"],
     "nutrition": { "kcal": 280, "protein": 10, "carbs": 30, "fat": 13 },
     "image": "assets/recipes/zucchini-soup.webp",
     "credit": { "author": "Krista", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Crema_de_calabac%C3%ADn_-_Krista.jpg" },
@@ -80,6 +84,7 @@
   },
   {
     "id": "tuna-pasta", "name": "Tuna and tomato pasta", "minutes": 15, "level": 1, "tint": "#F3C4A8",
+    "meals": ["lunch", "dinner"], "types": ["pasta", "fish"],
     "nutrition": { "kcal": 590, "protein": 30, "carbs": 82, "fat": 14 },
     "image": "assets/recipes/tuna-pasta.webp",
     "credit": { "author": "Katrin Gilger", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:Pasta_with_Tuna_(4690354038).jpg" },
@@ -98,6 +103,7 @@
   },
   {
     "id": "spinach-omelette", "name": "Spinach and cheese omelette", "minutes": 10, "level": 1, "tint": "#D6E7C4",
+    "meals": ["breakfast", "dinner"], "types": ["eggs"],
     "nutrition": { "kcal": 330, "protein": 22, "carbs": 3, "fat": 25 },
     "image": "assets/recipes/spinach-omelette.webp",
     "credit": { "author": "Laura H-B", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:346_-_Mon_Ami_Gabi.jpg" },
@@ -116,6 +122,7 @@
   },
   {
     "id": "lemon-chicken", "name": "Lemon chicken with rice", "minutes": 25, "level": 2, "tint": "#F3E7A0",
+    "meals": ["lunch", "dinner"], "types": ["rice"],
     "nutrition": { "kcal": 560, "protein": 42, "carbs": 62, "fat": 14 },
     "image": "assets/recipes/lemon-chicken.webp",
     "credit": { "author": "Alpha from Melbourne, Australia", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:Lemon_Chicken_on_Rice.jpg" },
@@ -137,6 +144,7 @@
   },
   {
     "id": "shakshuka", "name": "Shakshuka", "minutes": 25, "level": 2, "tint": "#F2B9A2",
+    "meals": ["breakfast", "lunch", "dinner"], "types": ["eggs"],
     "nutrition": { "kcal": 390, "protein": 20, "carbs": 24, "fat": 22 },
     "image": "assets/recipes/shakshuka.webp",
     "credit": { "author": "Junbinhuang", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:Shakshuka_Dish.jpg" },
@@ -156,6 +164,7 @@
   },
   {
     "id": "chickpea-curry", "name": "Chickpea curry", "minutes": 30, "level": 2, "tint": "#F0D08E",
+    "meals": ["lunch", "dinner"], "types": ["spoon", "rice", "lunchbox"],
     "nutrition": { "kcal": 540, "protein": 18, "carbs": 70, "fat": 20 },
     "image": "assets/recipes/chickpea-curry.webp",
     "credit": { "author": "Johan Bichel Lindegaard from Copenhagen, Denmark", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Chana_masala_(5727362126).jpg" },
@@ -176,6 +185,7 @@
   },
   {
     "id": "baked-salmon", "name": "Oven-baked salmon with veggies", "minutes": 30, "level": 2, "tint": "#F6C7B6",
+    "meals": ["lunch", "dinner"], "types": ["oven", "fish"],
     "nutrition": { "kcal": 480, "protein": 34, "carbs": 18, "fat": 30 },
     "image": "assets/recipes/baked-salmon.webp",
     "credit": { "author": "Gerda Arendt", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Steckenroth,_salmon_on_baked_vegetables.jpg" },
@@ -195,6 +205,7 @@
   },
   {
     "id": "mushroom-risotto", "name": "Mushroom risotto", "minutes": 40, "level": 3, "tint": "#E2D6C4",
+    "meals": ["lunch", "dinner"], "types": ["rice"],
     "nutrition": { "kcal": 520, "protein": 16, "carbs": 74, "fat": 16 },
     "image": "assets/recipes/mushroom-risotto.webp",
     "credit": { "author": "Kolforn", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:-2019-12-22_Mushroom_Risotto_with_onion_and_herbs_finished_with_Parmesan_and_Mushroom,_Trimingham.JPG" },
@@ -214,6 +225,7 @@
   },
   {
     "id": "avocado-toast", "name": "Avocado toast with a fried egg", "minutes": 10, "level": 1, "tint": "#D9E8B8",
+    "meals": ["breakfast", "snack"], "types": ["handheld", "eggs"],
     "nutrition": { "kcal": 420, "protein": 17, "carbs": 34, "fat": 24 },
     "image": "assets/recipes/avocado-toast.webp",
     "credit": { "author": "Meg H", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Skinny-Fried-Egg-and-Avocado-Toast-Perfect-breakfast_(35555668870).jpg" },
@@ -235,6 +247,7 @@
   },
   {
     "id": "overnight-oats", "name": "Banana overnight oats", "minutes": 5, "level": 1, "tint": "#EFE3C2",
+    "meals": ["breakfast"], "types": ["sweet"],
     "nutrition": { "kcal": 450, "protein": 18, "carbs": 72, "fat": 10 },
     "image": "assets/recipes/overnight-oats.webp",
     "credit": { "author": "Markus Kuhn at en.wikipedia", "license": "Public domain", "licenseUrl": "", "source": "https://commons.wikimedia.org/wiki/File:Fresh-muesli.jpg" },
@@ -255,6 +268,7 @@
   },
   {
     "id": "banana-pancakes", "name": "Banana and oat pancakes", "minutes": 15, "level": 1, "tint": "#F2D9A6",
+    "meals": ["breakfast", "snack"], "types": ["sweet"],
     "nutrition": { "kcal": 380, "protein": 17, "carbs": 50, "fat": 13 },
     "image": "assets/recipes/banana-pancakes.webp",
     "credit": { "author": "Andy Li", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Nutella_Banana_Pancakes_-_Laughing_Dog_2026-08-25.jpg" },
@@ -276,6 +290,7 @@
   },
   {
     "id": "greek-salad", "name": "Greek salad", "minutes": 10, "level": 1, "tint": "#CFE6C8",
+    "meals": ["lunch", "dinner", "snack"], "types": ["salad"],
     "nutrition": { "kcal": 330, "protein": 11, "carbs": 14, "fat": 26 },
     "image": "assets/recipes/greek-salad.webp",
     "credit": { "author": "cyclonebill", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg" },
@@ -297,6 +312,7 @@
   },
   {
     "id": "pesto-pasta", "name": "Pesto pasta with cherry tomatoes", "minutes": 15, "level": 1, "tint": "#CDE2B0",
+    "meals": ["lunch", "dinner"], "types": ["pasta"],
     "nutrition": { "kcal": 620, "protein": 20, "carbs": 80, "fat": 24 },
     "image": "assets/recipes/pesto-pasta.webp",
     "credit": { "author": "tomatoes and friends", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Vegan_Avocado_Pesto_Pasta_(7891158180).jpg" },
@@ -316,6 +332,7 @@
   },
   {
     "id": "ham-cheese-toastie", "name": "Ham and cheese toastie", "minutes": 10, "level": 1, "tint": "#F4D9A0",
+    "meals": ["breakfast", "dinner", "snack"], "types": ["handheld"],
     "nutrition": { "kcal": 430, "protein": 25, "carbs": 32, "fat": 22 },
     "image": "assets/recipes/ham-cheese-toastie.webp",
     "credit": { "author": "Bahnfrend", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Ham_and_Cheese_Toastie,_Epoch_Cafe,_2026_(01).jpg" },
@@ -334,6 +351,7 @@
   },
   {
     "id": "tuna-rice-salad", "name": "Tuna and sweetcorn rice salad", "minutes": 20, "level": 1, "tint": "#F2E2A8",
+    "meals": ["lunch"], "types": ["rice", "salad", "fish", "lunchbox"],
     "nutrition": { "kcal": 520, "protein": 30, "carbs": 68, "fat": 13 },
     "image": "assets/recipes/tuna-rice-salad.webp",
     "credit": { "author": "Steven Depolo from Grand Rapids, MI, USA", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Bean_Rice_Salad.jpg" },
@@ -354,6 +372,7 @@
   },
   {
     "id": "lentil-soup", "name": "Easy lentil soup", "minutes": 35, "level": 1, "tint": "#D8B98E",
+    "meals": ["lunch", "dinner"], "types": ["spoon", "lunchbox"],
     "nutrition": { "kcal": 380, "protein": 22, "carbs": 58, "fat": 5 },
     "image": "assets/recipes/lentil-soup.webp",
     "credit": { "author": "Whoisjohngalt", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_lentil_soup_with_green_and_red_lentils.jpg" },
@@ -376,6 +395,7 @@
   },
   {
     "id": "bean-quesadillas", "name": "Black bean and cheese quesadillas", "minutes": 15, "level": 1, "tint": "#E9C99A",
+    "meals": ["lunch", "dinner", "snack"], "types": ["handheld"],
     "nutrition": { "kcal": 560, "protein": 24, "carbs": 70, "fat": 18 },
     "image": "assets/recipes/bean-quesadillas.webp",
     "credit": { "author": "Cayobo", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Carnitas_and_Black_Bean_Quesadilla,_Key_West_Florida_2022.jpg" },
@@ -396,6 +416,7 @@
   },
   {
     "id": "yogurt-bowl", "name": "Yogurt bowl with berries and oats", "minutes": 5, "level": 1, "tint": "#E8C8D4",
+    "meals": ["breakfast", "snack"], "types": ["sweet"],
     "nutrition": { "kcal": 330, "protein": 14, "carbs": 48, "fat": 8 },
     "image": "assets/recipes/yogurt-bowl.webp",
     "credit": { "author": "Missvain", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Granola_and_yogurt_-_Bubbles_%2B_Brunch_2018_-_Sarah_Stierch_02.jpg" },
@@ -413,6 +434,7 @@
   },
   {
     "id": "chickpea-salad", "name": "Chickpea and cucumber salad", "minutes": 10, "level": 1, "tint": "#DCE6B5",
+    "meals": ["lunch", "dinner", "snack"], "types": ["salad", "lunchbox"],
     "nutrition": { "kcal": 380, "protein": 15, "carbs": 40, "fat": 16 },
     "image": "assets/recipes/chickpea-salad.webp",
     "credit": { "author": "FitTasteTic", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:Colorful_healthy_Chickpea_Salad.jpg" },
@@ -434,6 +456,7 @@
   },
   {
     "id": "veggie-noodles", "name": "Soy noodles with broccoli and carrot", "minutes": 15, "level": 1, "tint": "#E7D2A2",
+    "meals": ["lunch", "dinner"], "types": ["pasta"],
     "nutrition": { "kcal": 430, "protein": 13, "carbs": 72, "fat": 10 },
     "image": "assets/recipes/veggie-noodles.webp",
     "credit": { "author": "Dennis Sylvester Hurd", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Chinese_stir_fry_noodles.jpg" },
@@ -454,6 +477,7 @@
   },
   {
     "id": "veggie-couscous", "name": "Couscous with roasted veggies", "minutes": 20, "level": 1, "tint": "#F0D79A",
+    "meals": ["lunch", "dinner"], "types": ["lunchbox"],
     "nutrition": { "kcal": 480, "protein": 17, "carbs": 78, "fat": 9 },
     "image": "assets/recipes/veggie-couscous.webp",
     "credit": { "author": "Luca Nebuloni from Milan, Italy", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Couscous_with_vegetables_(6177185023).jpg" },
@@ -476,6 +500,7 @@
   },
   {
     "id": "stuffed-sweet-potato", "name": "Baked sweet potato with beans", "minutes": 50, "level": 1, "tint": "#F3C08F",
+    "meals": ["lunch", "dinner"], "types": ["oven"],
     "nutrition": { "kcal": 470, "protein": 17, "carbs": 84, "fat": 5 },
     "image": "assets/recipes/stuffed-sweet-potato.webp",
     "credit": { "author": "FitTasteTic", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:Baked_Sweet_Potato_on_Salad.jpg" },
@@ -496,6 +521,7 @@
   },
   {
     "id": "french-toast", "name": "French toast", "minutes": 15, "level": 1, "tint": "#EDCB94",
+    "meals": ["breakfast", "snack"], "types": ["sweet"],
     "nutrition": { "kcal": 400, "protein": 16, "carbs": 46, "fat": 17 },
     "image": "assets/recipes/french-toast.webp",
     "credit": { "author": "Ocdp", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:French_toast_001.jpg" },
@@ -517,6 +543,7 @@
   },
   {
     "id": "chili-con-carne", "name": "Chili con carne with rice", "minutes": 40, "level": 2, "tint": "#D99A80",
+    "meals": ["lunch"], "types": ["spoon", "rice", "lunchbox"],
     "nutrition": { "kcal": 680, "protein": 42, "carbs": 80, "fat": 18 },
     "image": "assets/recipes/chili-con-carne.webp",
     "credit": { "author": "Aerith", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Chili_con_carne_cuisson.jpg" },
@@ -542,6 +569,7 @@
   },
   {
     "id": "spaghetti-bolognese", "name": "Spaghetti bolognese", "minutes": 35, "level": 2, "tint": "#E3A68C",
+    "meals": ["lunch", "dinner"], "types": ["pasta", "lunchbox"],
     "nutrition": { "kcal": 690, "protein": 38, "carbs": 86, "fat": 20 },
     "image": "assets/recipes/spaghetti-bolognese.webp",
     "credit": { "author": "Triplec85", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_von_Unico_Tauberbischofsheim.jpg" },
@@ -567,6 +595,7 @@
   },
   {
     "id": "carbonara", "name": "Spaghetti carbonara", "minutes": 20, "level": 2, "tint": "#F1DDA4",
+    "meals": ["lunch", "dinner"], "types": ["pasta"],
     "nutrition": { "kcal": 760, "protein": 34, "carbs": 78, "fat": 34 },
     "image": "assets/recipes/carbonara.webp",
     "credit": { "author": "Tamorlan", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_alla_Carbonara_(Madrid).JPG" },
@@ -588,6 +617,7 @@
   },
   {
     "id": "chicken-stir-fry", "name": "Chicken and broccoli stir-fry", "minutes": 25, "level": 2, "tint": "#E6CF96",
+    "meals": ["lunch", "dinner"], "types": ["rice"],
     "nutrition": { "kcal": 560, "protein": 44, "carbs": 64, "fat": 12 },
     "image": "assets/recipes/chicken-stir-fry.webp",
     "credit": { "author": "Andy Li", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Stir_fried_chicken_with_satay_sauce_-_Stir_Fry_by_CK_2025-04-06.jpg" },
@@ -611,6 +641,7 @@
   },
   {
     "id": "tofu-peanut-noodles", "name": "Peanut noodles with crispy tofu", "minutes": 25, "level": 2, "tint": "#E9C88E",
+    "meals": ["lunch", "dinner"], "types": ["pasta"],
     "nutrition": { "kcal": 560, "protein": 27, "carbs": 72, "fat": 18 },
     "image": "assets/recipes/tofu-peanut-noodles.webp",
     "credit": { "author": "Andy Li", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Black_pepper_tofu_fried_udon_-_Stir_Fry_by_CK.jpg" },
@@ -634,6 +665,7 @@
   },
   {
     "id": "chickpea-spinach-stew", "name": "Chickpea and spinach stew", "minutes": 25, "level": 2, "tint": "#C9D9A0",
+    "meals": ["lunch", "dinner"], "types": ["spoon", "lunchbox"],
     "nutrition": { "kcal": 390, "protein": 17, "carbs": 50, "fat": 12 },
     "image": "assets/recipes/chickpea-spinach-stew.webp",
     "credit": { "author": "Miansari66", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Nohutlu_Ispanak.JPG" },
@@ -655,6 +687,7 @@
   },
   {
     "id": "sweet-potato-tacos", "name": "Sweet potato and black bean tacos", "minutes": 30, "level": 2, "tint": "#F0B98A",
+    "meals": ["lunch", "dinner"], "types": ["handheld"],
     "nutrition": { "kcal": 640, "protein": 18, "carbs": 96, "fat": 20 },
     "image": "assets/recipes/sweet-potato-tacos.webp",
     "credit": { "author": "Karen and Brad Emerson", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Roasted_sweet_potato_%2B_black_bean_tacos_(7784822910).jpg" },
@@ -678,6 +711,7 @@
   },
   {
     "id": "chicken-fajitas", "name": "Chicken fajitas", "minutes": 25, "level": 2, "tint": "#EBB48E",
+    "meals": ["lunch", "dinner"], "types": ["handheld"],
     "nutrition": { "kcal": 590, "protein": 45, "carbs": 56, "fat": 18 },
     "image": "assets/recipes/chicken-fajitas.webp",
     "credit": { "author": "Miansari66", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Fajitas_Wraps.JPG" },
@@ -700,6 +734,7 @@
   },
   {
     "id": "potatoes-chorizo", "name": "Potato and chorizo stew", "minutes": 40, "level": 2, "tint": "#E59A6E",
+    "meals": ["lunch"], "types": ["spoon", "lunchbox"],
     "nutrition": { "kcal": 550, "protein": 20, "carbs": 50, "fat": 28 },
     "image": "assets/recipes/potatoes-chorizo.webp",
     "credit": { "author": "Artistosteles", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Plato_de_patatas_a_la_riojana_2.jpg" },
@@ -723,6 +758,7 @@
   },
   {
     "id": "garlic-shrimp-rice", "name": "Garlic shrimp with rice", "minutes": 20, "level": 2, "tint": "#F3C9A8",
+    "meals": ["lunch", "dinner"], "types": ["rice", "fish"],
     "nutrition": { "kcal": 470, "protein": 32, "carbs": 60, "fat": 11 },
     "image": "assets/recipes/garlic-shrimp-rice.webp",
     "credit": { "author": "Banej", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg" },
@@ -745,6 +781,7 @@
   },
   {
     "id": "red-lentil-dal", "name": "Red lentil dal", "minutes": 35, "level": 2, "tint": "#EFB872",
+    "meals": ["lunch", "dinner"], "types": ["spoon", "rice", "lunchbox"],
     "nutrition": { "kcal": 600, "protein": 22, "carbs": 88, "fat": 18 },
     "image": "assets/recipes/red-lentil-dal.webp",
     "credit": { "author": "Dharmadhyaksha", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Dal_rice_and_cutlet.JPG" },
@@ -768,6 +805,7 @@
   },
   {
     "id": "broccoli-pasta-bake", "name": "Cheesy broccoli pasta bake", "minutes": 35, "level": 2, "tint": "#EBD6A0",
+    "meals": ["lunch", "dinner"], "types": ["oven", "pasta"],
     "nutrition": { "kcal": 720, "protein": 32, "carbs": 92, "fat": 26 },
     "image": "assets/recipes/broccoli-pasta-bake.webp",
     "credit": { "author": "Contrapunctus-1", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Pasta_arrabbiata_with_cheese_and_toasted_bread_at_the_Ritz,_Mahanagar,_Lucknow_(2025-08-01).jpg" },
@@ -791,6 +829,7 @@
   },
   {
     "id": "ratatouille", "name": "Ratatouille", "minutes": 45, "level": 2, "tint": "#E0A88E",
+    "meals": ["lunch", "dinner"], "types": ["spoon", "lunchbox"],
     "nutrition": { "kcal": 290, "protein": 7, "carbs": 34, "fat": 15 },
     "image": "assets/recipes/ratatouille.webp",
     "credit": { "author": "Arnaud 25", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Ratatouille_001.jpg" },
@@ -815,6 +854,7 @@
   },
   {
     "id": "soy-glazed-salmon", "name": "Soy and honey salmon with rice", "minutes": 25, "level": 2, "tint": "#F2B79E",
+    "meals": ["lunch", "dinner"], "types": ["rice", "fish"],
     "nutrition": { "kcal": 620, "protein": 38, "carbs": 66, "fat": 22 },
     "image": "assets/recipes/soy-glazed-salmon.webp",
     "credit": { "author": "JIP", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Salmon_Teriyaki_at_restaurant_Same_Same_But_Different.jpg" },
@@ -838,6 +878,7 @@
   },
   {
     "id": "meatballs-tomato", "name": "Meatballs in tomato sauce", "minutes": 45, "level": 2, "tint": "#DE9B84",
+    "meals": ["lunch", "dinner"], "types": ["lunchbox"],
     "nutrition": { "kcal": 560, "protein": 38, "carbs": 30, "fat": 30 },
     "image": "assets/recipes/meatballs-tomato.webp",
     "credit": { "author": "Juan Emilio Prades Bel", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:Meatballs_with_tomato_sauce_(Spain).jpg" },
@@ -861,6 +902,7 @@
   },
   {
     "id": "chicken-paella", "name": "Chicken and vegetable paella", "minutes": 50, "level": 3, "tint": "#F2CB78",
+    "meals": ["lunch"], "types": ["rice"],
     "nutrition": { "kcal": 640, "protein": 40, "carbs": 80, "fat": 16 },
     "image": "assets/recipes/chicken-paella.webp",
     "credit": { "author": "Kunokuno", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Chicken_Paella_in_Hot_Pan.jpg" },
@@ -887,6 +929,7 @@
   },
   {
     "id": "homemade-pizza", "name": "Homemade margherita pizza", "minutes": 90, "level": 3, "tint": "#EFB49A",
+    "meals": ["dinner"], "types": ["oven"],
     "nutrition": { "kcal": 820, "protein": 32, "carbs": 120, "fat": 22 },
     "image": "assets/recipes/homemade-pizza.webp",
     "credit": { "author": "Mario56", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG" },
@@ -910,6 +953,7 @@
   },
   {
     "id": "potato-gnocchi", "name": "Potato gnocchi with butter and cheese", "minutes": 60, "level": 3, "tint": "#EADBB8",
+    "meals": ["lunch", "dinner"], "types": ["pasta"],
     "nutrition": { "kcal": 640, "protein": 20, "carbs": 110, "fat": 14 },
     "image": "assets/recipes/potato-gnocchi.webp",
     "credit": { "author": "Andy Li", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Gnocchis_with_Truffes_cream_-_El_Olivo_2025-03-23.jpg" },
@@ -932,6 +976,7 @@
   },
   {
     "id": "beef-lasagna", "name": "Beef lasagna", "minutes": 75, "level": 3, "tint": "#E0A07E",
+    "meals": ["lunch"], "types": ["oven", "pasta", "lunchbox"],
     "nutrition": { "kcal": 780, "protein": 42, "carbs": 74, "fat": 34 },
     "image": "assets/recipes/beef-lasagna.webp",
     "credit": { "author": "Wheeler Cowperthwaite", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Eggplant_Lasagna_(Vegitarian)_(2_of_6).jpg" },
@@ -958,6 +1003,7 @@
   },
   {
     "id": "chicken-tikka", "name": "Chicken tikka-style curry", "minutes": 50, "level": 3, "tint": "#E9A26E",
+    "meals": ["lunch", "dinner"], "types": ["rice", "lunchbox"],
     "nutrition": { "kcal": 690, "protein": 46, "carbs": 72, "fat": 22 },
     "image": "assets/recipes/chicken-tikka.webp",
     "credit": { "author": "Guilhem Vellut from Annecy, France", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Chicken_Tikka_Masala_@_Indian%27s_Food_@_Annecy_(38894403364).jpg" },
@@ -982,6 +1028,7 @@
   },
   {
     "id": "stuffed-peppers", "name": "Rice and mushroom stuffed peppers", "minutes": 60, "level": 3, "tint": "#E58C6E",
+    "meals": ["lunch", "dinner"], "types": ["oven", "rice"],
     "nutrition": { "kcal": 470, "protein": 17, "carbs": 66, "fat": 15 },
     "image": "assets/recipes/stuffed-peppers.webp",
     "credit": { "author": "William Andrus from Northglenn, CO, USA", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Slow-cooked_stuffed_peppers.jpg" },
@@ -1006,6 +1053,7 @@
   },
   {
     "id": "falafel-wraps", "name": "Falafel wraps", "minutes": 45, "level": 3, "tint": "#D9C08A",
+    "meals": ["lunch", "dinner"], "types": ["handheld"],
     "nutrition": { "kcal": 680, "protein": 24, "carbs": 96, "fat": 22 },
     "image": "assets/recipes/falafel-wraps.webp",
     "credit": { "author": "Andy Li", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Falafel_%26_Hummus_Wrap_-_Lavash_2024-08-19.jpg" },
@@ -1033,6 +1081,7 @@
   },
   {
     "id": "salmon-mash", "name": "Salmon with lemon butter and mashed potatoes", "minutes": 40, "level": 3, "tint": "#F4CDB4",
+    "meals": ["lunch", "dinner"], "types": ["fish"],
     "nutrition": { "kcal": 690, "protein": 38, "carbs": 44, "fat": 40 },
     "image": "assets/recipes/salmon-mash.webp",
     "credit": { "author": "Famartin", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:2020-02-21_20_20_10_A_serving_of_salmon,_mashed_potatoes_and_broccoli_at_the_Olive_Garden_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg" },
@@ -1056,6 +1105,7 @@
   },
   {
     "id": "chicken-noodle-soup", "name": "Chicken noodle soup with egg", "minutes": 40, "level": 3, "tint": "#EDD39A",
+    "meals": ["lunch", "dinner"], "types": ["spoon", "pasta"],
     "nutrition": { "kcal": 560, "protein": 44, "carbs": 64, "fat": 12 },
     "image": "assets/recipes/chicken-noodle-soup.webp",
     "credit": { "author": "Hoyabird8", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Chicken_Noodle_Soup.jpg" },
@@ -1077,6 +1127,275 @@
       { "text": "Take the chicken out and shred it with two forks." },
       { "text": "Add the sliced carrot and the noodles to the stock.", "timer": 240 },
       { "text": "Put the spinach in a bowl, pour the soup over and add the chicken and the egg cut in half." }
+    ]
+  },
+  {
+    "id": "oat-cookies", "name": "Banana, oat and chocolate cookies", "minutes": 25, "level": 1, "tint": "#EAD7B7",
+    "meals": ["breakfast", "snack"], "types": ["sweet", "baking", "oven"],
+    "nutrition": { "kcal": 420, "protein": 10, "carbs": 70, "fat": 12 },
+    "image": "assets/recipes/oat-cookies.webp",
+    "credit": { "author": "Joe Foodie", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:High_Fiber_Oatmeal_Raisin_Chocolate_Chip_Cookies_detail.jpg" },
+    "ingredients": [
+      { "name": "Banana", "qty": 1, "unit": "pcs" },
+      { "name": "Oats", "qty": 50, "unit": "g" },
+      { "name": "Dark chocolate", "qty": 15, "unit": "g" },
+      { "name": "Raisins", "qty": 15, "unit": "g" },
+      { "name": "Cinnamon" }
+    ],
+    "steps": [
+      { "text": "Heat the oven to 180 °C and line a tray with baking paper." },
+      { "text": "Mash the banana with a fork and mix in the oats, a pinch of cinnamon and the raisins." },
+      { "text": "Chop the chocolate and stir it in. Make 4 small balls and flatten them on the tray." },
+      { "text": "Bake until golden at the edges.", "timer": 900 },
+      { "text": "Let them cool on the tray: they firm up as they cool." }
+    ]
+  },
+  {
+    "id": "apple-crumble", "name": "Apple crumble for one", "minutes": 40, "level": 2, "tint": "#EEDDBF",
+    "meals": ["snack", "dinner"], "types": ["sweet", "baking", "oven"],
+    "nutrition": { "kcal": 460, "protein": 5, "carbs": 68, "fat": 19 },
+    "image": "assets/recipes/apple-crumble.webp",
+    "credit": { "author": "Jonathan Harker", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:British_apple_crumble_03.jpg" },
+    "ingredients": [
+      { "name": "Apples", "qty": 1, "unit": "pcs" },
+      { "name": "Flour", "qty": 25, "unit": "g" },
+      { "name": "Butter", "qty": 20, "unit": "g" },
+      { "name": "Sugar", "qty": 20, "unit": "g" },
+      { "name": "Oats", "qty": 15, "unit": "g" },
+      { "name": "Cinnamon" }
+    ],
+    "steps": [
+      { "text": "Heat the oven to 190 °C." },
+      { "text": "Peel and dice the apple. Put it in a small oven dish with half the sugar and a pinch of cinnamon." },
+      { "text": "Rub the cold butter into the flour with your fingers until it looks like breadcrumbs. Mix in the oats and the rest of the sugar." },
+      { "text": "Scatter the crumble over the apple without pressing it down." },
+      { "text": "Bake until the top is golden and the apple bubbles.", "timer": 1500 },
+      { "text": "Wait 5 minutes before eating: the apple is lava." }
+    ]
+  },
+  {
+    "id": "mini-banana-bread", "name": "Mini banana bread", "minutes": 40, "level": 2, "tint": "#E8D2B0",
+    "meals": ["breakfast", "snack"], "types": ["sweet", "baking", "oven"],
+    "nutrition": { "kcal": 580, "protein": 13, "carbs": 82, "fat": 22 },
+    "image": "assets/recipes/mini-banana-bread.webp",
+    "credit": { "author": "Shisma", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:Banana_bread_slices.jpg" },
+    "ingredients": [
+      { "name": "Banana", "qty": 1, "unit": "pcs" },
+      { "name": "Flour", "qty": 50, "unit": "g" },
+      { "name": "Eggs", "qty": 1, "unit": "pcs" },
+      { "name": "Sugar", "qty": 20, "unit": "g" },
+      { "name": "Butter", "qty": 20, "unit": "g" },
+      { "name": "Baking powder", "qty": 3, "unit": "g" },
+      { "name": "Cinnamon" }
+    ],
+    "steps": [
+      { "text": "Heat the oven to 180 °C and grease a small tin or two muffin cups." },
+      { "text": "Melt the butter. Mash the banana (the blacker, the better) and mix it with the egg, sugar and butter." },
+      { "text": "Add the flour, baking powder and a pinch of cinnamon. Stir just until there is no dry flour." },
+      { "text": "Pour into the tin and bake. A toothpick in the middle should come out clean.", "timer": 1500 },
+      { "text": "Let it cool for 10 minutes before you turn it out." }
+    ]
+  },
+  {
+    "id": "lemon-crepes", "name": "Crêpes with lemon and sugar", "minutes": 25, "level": 2, "tint": "#F3E3B5",
+    "meals": ["breakfast", "snack"], "types": ["sweet", "baking"],
+    "nutrition": { "kcal": 520, "protein": 17, "carbs": 72, "fat": 18 },
+    "image": "assets/recipes/lemon-crepes.webp",
+    "credit": { "author": "Antilived", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Cr%C3%AApe_Suzette_au_Citron.jpg" },
+    "ingredients": [
+      { "name": "Flour", "qty": 60, "unit": "g" },
+      { "name": "Milk", "qty": 150, "unit": "ml" },
+      { "name": "Eggs", "qty": 1, "unit": "pcs" },
+      { "name": "Butter", "qty": 10, "unit": "g" },
+      { "name": "Sugar", "qty": 15, "unit": "g" },
+      { "name": "Lemon", "qty": 1, "unit": "pcs" },
+      { "name": "Salt" }
+    ],
+    "steps": [
+      { "text": "Whisk the flour, egg, a pinch of salt and half the milk until smooth. Add the rest of the milk." },
+      { "text": "Let the batter rest. Good time to wash the bowl you will need later anyway.", "timer": 600 },
+      { "text": "Heat a non-stick pan with a little butter. Pour a thin layer of batter and tilt the pan to spread it." },
+      { "text": "When the edges lift, flip it and cook the other side. The first one always goes wrong: eat it.", "timer": 60 },
+      { "text": "Sprinkle with sugar and a squeeze of lemon, fold in four and serve." }
+    ]
+  },
+  {
+    "id": "baked-apple", "name": "Baked apple with cinnamon", "minutes": 35, "level": 1, "tint": "#F0D9C0",
+    "meals": ["snack", "dinner"], "types": ["sweet", "baking", "oven"],
+    "nutrition": { "kcal": 300, "protein": 6, "carbs": 48, "fat": 10 },
+    "image": "assets/recipes/baked-apple.webp",
+    "credit": { "author": "Manfred Heyde", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Bratapfel300.jpg" },
+    "ingredients": [
+      { "name": "Apples", "qty": 1, "unit": "pcs" },
+      { "name": "Butter", "qty": 10, "unit": "g" },
+      { "name": "Sugar", "qty": 10, "unit": "g" },
+      { "name": "Plain yogurt", "qty": 1, "unit": "pcs" },
+      { "name": "Cinnamon" }
+    ],
+    "steps": [
+      { "text": "Heat the oven to 190 °C." },
+      { "text": "Remove the core of the apple with a small knife, without going through the bottom." },
+      { "text": "Fill the hole with the butter, the sugar and a pinch of cinnamon." },
+      { "text": "Bake until soft. In a hurry? 5 minutes in the microwave also works.", "timer": 1800 },
+      { "text": "Serve warm with the yogurt on the side." }
+    ]
+  },
+  {
+    "id": "gazpacho", "name": "Gazpacho", "minutes": 15, "level": 1, "tint": "#F4C9B5",
+    "meals": ["lunch", "dinner", "snack"], "types": ["spoon", "lunchbox"],
+    "nutrition": { "kcal": 290, "protein": 6, "carbs": 30, "fat": 16 },
+    "image": "assets/recipes/gazpacho.webp",
+    "credit": { "author": "Javier Lastras from España/Spain", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Gazpacho_con_su_guarnici%C3%B3n_-_jlastras.jpg" },
+    "ingredients": [
+      { "name": "Tomatoes", "qty": 3, "unit": "pcs" },
+      { "name": "Cucumber", "qty": 1, "unit": "pcs" },
+      { "name": "Red pepper", "qty": 1, "unit": "pcs" },
+      { "name": "Bread", "qty": 1, "unit": "pcs" },
+      { "name": "Garlic" },
+      { "name": "Olive oil" },
+      { "name": "Vinegar" },
+      { "name": "Salt" }
+    ],
+    "steps": [
+      { "text": "Chop the tomatoes, half the cucumber, half the pepper and a small piece of garlic." },
+      { "text": "Blend with the bread, a good splash of olive oil, a little vinegar and salt until very smooth." },
+      { "text": "Taste and adjust: more vinegar if it is flat, a little water if it is too thick." },
+      { "text": "Chill it in the fridge. Dice the rest of the cucumber and pepper to put on top.", "timer": 1800 }
+    ]
+  },
+  {
+    "id": "hummus-veggies", "name": "Hummus with veggie sticks", "minutes": 10, "level": 1, "tint": "#EBDDB8",
+    "meals": ["snack", "lunch"], "types": ["lunchbox"],
+    "nutrition": { "kcal": 420, "protein": 16, "carbs": 44, "fat": 20 },
+    "image": "assets/recipes/hummus-veggies.webp",
+    "credit": { "author": "Jennifer from Vancouver, Canada", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Vegetables_and_Hummus_(7271118362).jpg" },
+    "ingredients": [
+      { "name": "Chickpeas", "qty": 120, "unit": "g" },
+      { "name": "Lemon", "qty": 1, "unit": "pcs" },
+      { "name": "Carrot", "qty": 1, "unit": "pcs" },
+      { "name": "Cucumber", "qty": 1, "unit": "pcs" },
+      { "name": "Red pepper", "qty": 1, "unit": "pcs" },
+      { "name": "Garlic" },
+      { "name": "Olive oil" },
+      { "name": "Cumin" },
+      { "name": "Salt" }
+    ],
+    "steps": [
+      { "text": "Drain and rinse the chickpeas. Keep a little of their water." },
+      { "text": "Blend them with the juice of half a lemon, a small piece of garlic, a splash of olive oil, cumin and salt." },
+      { "text": "Add a spoon of the chickpea water at a time until it is creamy." },
+      { "text": "Cut the carrot, cucumber and pepper into sticks and dip away." }
+    ]
+  },
+  {
+    "id": "pisto-egg", "name": "Pisto with fried eggs", "minutes": 35, "level": 1, "tint": "#F1C7A6",
+    "meals": ["lunch", "dinner"], "types": ["eggs"],
+    "nutrition": { "kcal": 430, "protein": 18, "carbs": 26, "fat": 28 },
+    "image": "assets/recipes/pisto-egg.webp",
+    "credit": { "author": "El Mono Español", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Pisto_con_huevos.jpg" },
+    "ingredients": [
+      { "name": "Zucchini", "qty": 1, "unit": "pcs" },
+      { "name": "Red pepper", "qty": 1, "unit": "pcs" },
+      { "name": "Onion", "qty": 1, "unit": "pcs" },
+      { "name": "Crushed tomatoes", "qty": 200, "unit": "g" },
+      { "name": "Eggs", "qty": 2, "unit": "pcs" },
+      { "name": "Olive oil" },
+      { "name": "Salt" }
+    ],
+    "steps": [
+      { "text": "Dice the onion, pepper and zucchini, all about the same size." },
+      { "text": "Fry the onion and pepper slowly in olive oil.", "timer": 600 },
+      { "text": "Add the zucchini and cook until soft.", "timer": 480 },
+      { "text": "Add the tomato and a pinch of salt and let it reduce over low heat.", "timer": 900 },
+      { "text": "Fry the eggs and serve them on top of the pisto. Bread for dipping is not optional." }
+    ]
+  },
+  {
+    "id": "apple-porridge", "name": "Apple and cinnamon porridge", "minutes": 10, "level": 1, "tint": "#EDE1C6",
+    "meals": ["breakfast"], "types": ["sweet"],
+    "nutrition": { "kcal": 400, "protein": 14, "carbs": 66, "fat": 10 },
+    "image": "assets/recipes/apple-porridge.webp",
+    "credit": { "author": "Shisma", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:Green_apple_oatmeal.jpg" },
+    "ingredients": [
+      { "name": "Oats", "qty": 50, "unit": "g" },
+      { "name": "Milk", "qty": 250, "unit": "ml" },
+      { "name": "Apples", "qty": 1, "unit": "pcs" },
+      { "name": "Honey" },
+      { "name": "Cinnamon" }
+    ],
+    "steps": [
+      { "text": "Put the oats and milk in a small pan over medium heat." },
+      { "text": "Stir until creamy.", "timer": 300 },
+      { "text": "Dice the apple. Stir half into the porridge with a pinch of cinnamon." },
+      { "text": "Serve with the rest of the apple and a little honey on top. A few nuts if you have them." }
+    ]
+  },
+  {
+    "id": "pan-con-tomate", "name": "Pan con tomate with ham", "minutes": 10, "level": 1, "tint": "#F2CDB8",
+    "meals": ["breakfast", "snack", "dinner"], "types": ["handheld"],
+    "nutrition": { "kcal": 390, "protein": 20, "carbs": 46, "fat": 14 },
+    "image": "assets/recipes/pan-con-tomate.webp",
+    "credit": { "author": "Tamorlan", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "source": "https://commons.wikimedia.org/wiki/File:Jam%C3%B3n-Tapa-2011.JPG" },
+    "ingredients": [
+      { "name": "Bread", "qty": 2, "unit": "pcs" },
+      { "name": "Tomatoes", "qty": 1, "unit": "pcs" },
+      { "name": "Ham", "qty": 50, "unit": "g" },
+      { "name": "Garlic" },
+      { "name": "Olive oil" },
+      { "name": "Salt" }
+    ],
+    "steps": [
+      { "text": "Toast the bread." },
+      { "text": "Rub it with a cut garlic clove, gently: it is strong." },
+      { "text": "Grate the tomato and spread it on the toast, or rub half a tomato straight on it." },
+      { "text": "Add olive oil, a pinch of salt and the ham on top." }
+    ]
+  },
+  {
+    "id": "grilled-chicken-salad", "name": "Grilled chicken salad", "minutes": 20, "level": 1, "tint": "#D6E6C3",
+    "meals": ["lunch", "dinner"], "types": ["salad", "lunchbox"],
+    "nutrition": { "kcal": 470, "protein": 46, "carbs": 14, "fat": 25 },
+    "image": "assets/recipes/grilled-chicken-salad.webp",
+    "credit": { "author": "BOSTON66", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Grilled_Chicken_Vegetable_Salad.jpg" },
+    "ingredients": [
+      { "name": "Chicken breast", "qty": 150, "unit": "g" },
+      { "name": "Lettuce", "qty": 100, "unit": "g" },
+      { "name": "Tomatoes", "qty": 1, "unit": "pcs" },
+      { "name": "Onion", "qty": 1, "unit": "pcs" },
+      { "name": "Grated cheese", "qty": 30, "unit": "g" },
+      { "name": "Olive oil" },
+      { "name": "Salt" },
+      { "name": "Black pepper" }
+    ],
+    "steps": [
+      { "text": "Season the chicken with salt and pepper." },
+      { "text": "Cook it in a hot pan with a little oil, without moving it too much.", "timer": 360 },
+      { "text": "Turn it over and cook the other side.", "timer": 300 },
+      { "text": "Let it rest a minute and cut it into strips. Meanwhile, wash and chop the lettuce, tomato and a little onion." },
+      { "text": "Put everything in a bowl with the cheese, olive oil and salt. For the lunchbox, keep the dressing apart." }
+    ]
+  },
+  {
+    "id": "baked-cod", "name": "Baked cod with potatoes", "minutes": 45, "level": 2, "tint": "#E4E2CC",
+    "meals": ["lunch", "dinner"], "types": ["fish", "oven"],
+    "nutrition": { "kcal": 480, "protein": 40, "carbs": 42, "fat": 16 },
+    "image": "assets/recipes/baked-cod.webp",
+    "credit": { "author": "Valdavia", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Cuisine_of_Spain-Bacalo_al_horno_001.JPG" },
+    "ingredients": [
+      { "name": "Cod", "qty": 180, "unit": "g" },
+      { "name": "Potatoes", "qty": 2, "unit": "pcs" },
+      { "name": "Onion", "qty": 1, "unit": "pcs" },
+      { "name": "Garlic" },
+      { "name": "Olive oil" },
+      { "name": "Paprika" },
+      { "name": "Salt" }
+    ],
+    "steps": [
+      { "text": "Heat the oven to 200 °C." },
+      { "text": "Slice the potatoes and onion thinly. Toss them with olive oil and salt in an oven dish." },
+      { "text": "Bake the potatoes on their own first.", "timer": 1200 },
+      { "text": "Put the cod on top with sliced garlic, a pinch of paprika and a little oil." },
+      { "text": "Bake until the fish flakes easily.", "timer": 720 }
     ]
   }
 ]

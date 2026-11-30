@@ -73,7 +73,7 @@ function toggleTimer(recipe) {
       interval = null;
       setCook({ timeLeft: 0, running: false });
       beep();
-      toast('Time is up! You can go to the next step.');
+      toast('Time is up! On to the next step before something burns.');
     } else {
       setCook({ timeLeft: left });
     }
@@ -102,8 +102,8 @@ function finish(recipe) {
   ui.calDay = todayISO();
   navigate('calendar');
   const after = levelOf(data.xp);
-  if (after > before) toast(`You reached the ${LEVELS[after].name} level! New recipes unlocked.`);
-  else toast(`Well done! +${points} points${healthy ? ' (healthy bonus included)' : ''}.${usedUp.length ? ` Used up: ${usedUp.join(', ')}.` : ' Fridge updated.'}`);
+  if (after > before) toast(`Level up: ${LEVELS[after].name}! New recipes unlocked. The microwave is getting nervous.`);
+  else toast(`Done, and better than any delivery. +${points} points${healthy ? ' (healthy bonus included)' : ''}.${usedUp.length ? ` Used up: ${usedUp.join(', ')}.` : ' Fridge updated.'}`);
 }
 
 export function cookView(id) {
@@ -125,7 +125,7 @@ export function cookView(id) {
   return `<section aria-labelledby="h-cook">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
       <button class="btn ghost" ${click(() => { stopCooking(); ui.cook = null; navigate(`recipe/${id}`); })}>${icon('x')}Exit</button>
-      <p style="font-weight:600;color:#5B665E">Step ${c.step + 1} of ${recipe.steps.length}</p>
+      <p style="font-weight:600;color:var(--muted)">Step ${c.step + 1} of ${recipe.steps.length}</p>
     </div>
     <h1 id="h-cook" style="margin-top:8px;font-size:30px">${esc(recipe.name)}</h1>
     <div class="progress" role="progressbar" aria-label="Recipe progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div>

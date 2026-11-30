@@ -14,7 +14,7 @@ export function toggleFavorite(recipe) {
   commit((d) => {
     d.favorites = isFav ? d.favorites.filter((id) => id !== recipe.id) : [...d.favorites, recipe.id];
   });
-  toast(isFav ? 'Removed from your favourites' : 'Saved to your favourites');
+  toast(isFav ? 'Removed from your favourites. Their loss.' : 'Saved to your favourites. Good taste.');
 }
 
 export function heartButton(recipe, style = '') {
@@ -55,10 +55,11 @@ export function photoCredit(recipe) {
   return `<p class="credit">Photo: ${link(c.source, c.author)} · ${link(c.licenseUrl, c.license)}</p>`;
 }
 
-export function recipeCard(recipe, { macros = true } = {}) {
+/** Recipe card. `swap` = { id, onClick } adds a Swap button on the photo (home suggestions only). */
+export function recipeCard(recipe, { macros = true, swap = null } = {}) {
   const missing = missingIngredients(recipe, data.fridge);
   const locked = recipe.level > levelOf(data.xp);
-  return `<article class="card">
+  return `<article class="card${ui.swappedIn === recipe.id ? ' swapin' : ''}">
     <button class="cardmain" ${click(() => navigate(`recipe/${recipe.id}`))}>
       <div class="ph" style="background:${recipe.tint}">
         ${DISH}
@@ -78,6 +79,7 @@ export function recipeCard(recipe, { macros = true } = {}) {
       </div>
     </button>
     ${heartButton(recipe)}
+    ${swap ? `<button class="swapbtn" id="${swap.id}" aria-label="Swap ${esc(recipe.name)} for a similar recipe" ${click(swap.onClick)}>${icon('rotate', 'i s')}Swap</button>` : ''}
   </article>`;
 }
 
@@ -110,11 +112,11 @@ export function header(route) {
     <div class="menuwrap">
       <button class="iconbtn${ui.menuOpen ? ' on' : ''}" aria-label="Open menu" aria-expanded="${ui.menuOpen}" ${click(() => setUI({ menuOpen: !ui.menuOpen }))}>${icon('menu')}</button>
       ${ui.menuOpen ? `<nav class="dropdown" aria-label="Main menu">
-        ${item('fridge', 'fridge', 'Fridge', 'Your ingredients', data.fridge.length, '', 'background:#E3F0E6;color:#1F5C39')}
-        ${item('shopping', 'cart', 'Shopping list', 'What to buy next', toBuy || null, '', 'background:#E3F0E6;color:#1F5C39')}
-        ${item('calendar', 'flame', 'Streak', 'Calendar of what you cook', streak, '#B5520B', '')}
+        ${item('fridge', 'fridge', 'Fridge', 'Your ingredients', data.fridge.length, '', 'background:var(--green-soft);color:var(--green-strong)')}
+        ${item('shopping', 'cart', 'Shopping list', 'What to buy next', toBuy || null, '', 'background:var(--green-soft);color:var(--green-strong)')}
+        ${item('calendar', 'flame', 'Streak', 'Calendar of what you cook', streak, 'var(--orange)', '')}
         ${item('discover', 'hat', 'Discover', 'Search by ingredient or macros', null, '', '')}
-        ${item('favorites', 'heart', 'Favourites', 'Your saved recipes', data.favorites.length, '#B42E44', 'background:#FDF1F3;color:#9E2639')}
+        ${item('favorites', 'heart', 'Favourites', 'Your saved recipes', data.favorites.length, 'var(--pink)', 'background:var(--pink-soft);color:var(--pink-text)')}
       </nav>` : ''}
     </div>
   </div></header>`;

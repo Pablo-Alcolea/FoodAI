@@ -1,10 +1,11 @@
 // Entry point: loads the catalogue, wires events, renders the current screen.
 
-import { ui, subscribe, setUI } from './store.js';
+import { data, ui, subscribe, setUI } from './store.js';
 import { EVENT_TYPES, dispatch, resetHandlers, captureFocus, restoreFocus } from './lib/dom.js';
 import { currentRoute } from './router.js';
 import { loadCatalog } from './domain/catalog.js';
 import { header, cameraButton, toastView } from './ui/components.js';
+import { applyTheme, onSystemThemeChange } from './ui/theme.js';
 import { homeView } from './views/home.js';
 import { scanView, resetScan } from './views/scan.js';
 import { recipeView } from './views/recipe.js';
@@ -33,6 +34,7 @@ const app = document.getElementById('app');
 let ready = false;
 
 function render() {
+  applyTheme(data.profile.theme);
   if (!ready) return;
   const route = currentRoute();
   const view = VIEWS[route.name] || VIEWS.home;
@@ -63,6 +65,8 @@ async function start() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.menuOpen) setUI({ menuOpen: false }); });
   window.addEventListener('hashchange', onRouteChange);
   subscribe(render);
+  onSystemThemeChange(render);
+  applyTheme(data.profile.theme);
 
   try {
     await loadCatalog();

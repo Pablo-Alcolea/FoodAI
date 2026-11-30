@@ -101,18 +101,18 @@ export function healthTip(recipe, profile) {
   const n = recipe.nutrition;
   const veg = vegCount(recipe);
   const meal = mealTarget(profile);
-  if (veg === 0) return 'Add a side salad or a handful of spinach to get some vegetables in.';
-  if (n.kcal > meal * 1.15) return 'This one is filling. Have a smaller serving with a salad, or keep it for a treat day.';
-  if (n.protein < 15) return 'Low in protein: an egg, some yogurt or a few chickpeas on the side will keep you full for longer.';
-  if (profile.goal === 'muscle' && n.protein < 30) return 'For your goal, add some extra protein: eggs, tuna, chicken or tofu.';
-  return 'Good choice. Balanced meals like this one are what your body likes.';
+  if (veg === 0) return 'Zero vegetables spotted. Add a side salad or a handful of spinach. Nobody needs to know it was our idea.';
+  if (n.kcal > meal * 1.15) return 'This one is a hug in a bowl. Have a smaller serving with a salad, or save it for a lazy Sunday.';
+  if (n.protein < 15) return 'Low on protein: an egg, some yogurt or a few chickpeas on the side will stop the 6 pm fridge raid.';
+  if (profile.goal === 'muscle' && n.protein < 30) return 'For your goal, throw in extra protein: eggs, tuna, chicken or tofu. Your muscles say please.';
+  return 'Balanced, tasty and it has vegetables. Honestly, we have nothing to add.';
 }
 
 /** Goal-specific reason shown on the home screen. */
 export function goalLine(profile) {
-  if (profile.goal === 'muscle') return 'Protein-rich recipes come first, to help you build muscle.';
+  if (profile.goal === 'muscle') return 'Protein-rich recipes come first. Gains, but homemade.';
   if (profile.goal === 'lose') return 'Lighter, veggie-packed recipes come first, to help you lose weight.';
-  return 'Balanced recipes with more vegetables come first.';
+  return 'Balanced recipes with more vegetables come first. Boring? No: sustainable.';
 }
 
 /** Healthy meals cooked this week (Monday to Sunday). */
@@ -123,4 +123,13 @@ export function healthyThisWeek(history, profile, findRecipe) {
     const r = findRecipe(h.recipeId);
     return r && isHealthy(r, profile);
   }).length;
+}
+
+/** How close a day's total is to its target: 'under', 'in' (within ±10 %, shown in green) or 'over'. */
+export const RANGE = 0.1;
+export function rangeStatus(value, target) {
+  if (!target) return 'under';
+  if (value > target * (1 + RANGE)) return 'over';
+  if (value >= target * (1 - RANGE)) return 'in';
+  return 'under';
 }
