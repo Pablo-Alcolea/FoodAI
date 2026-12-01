@@ -6,9 +6,9 @@ import { icon } from '../ui/icons.js';
 import { chip } from '../ui/components.js';
 import { navigate } from '../router.js';
 import { LEVELS, GOALS, levelProgress, currentStreak, totalsOn, weekKcal } from '../domain/stats.js';
-import { personalTargets, hasBody, ACTIVITY, SEX } from '../domain/health.js';
+import { personalTargets, autoTargets, hasBody, kcalFromMacros, ACTIVITY, SEX, TARGET_LIMITS } from '../domain/health.js';
 import { demoData } from '../domain/demo.js';
-import { emptyData } from '../store.js';
+import { emptyData, migrate } from '../store.js';
 import { THEMES, applyTheme } from '../ui/theme.js';
 
 function exportData() {
@@ -26,7 +26,7 @@ async function importData(event) {
   try {
     const parsed = JSON.parse(await file.text());
     if (!parsed || !Array.isArray(parsed.fridge) || !Array.isArray(parsed.history)) throw new Error('bad file');
-    replaceData({ ...emptyData(), ...parsed });
+    replaceData({ ...emptyData(), ...migrate(parsed) });
     toast('Backup restored');
   } catch {
     toast('That file is not a FoodAI backup');
@@ -36,16 +36,32 @@ async function importData(event) {
 // ---- Profile details: everything is a draft (ui.draft) until "Save changes". ----
 // The macro tracker switch and the light/dark theme are settings and still apply at once.
 
-const DRAFT_KEYS = ['name', 'diet', 'goal', 'height', 'weight', 'age', 'sex', 'activity'];
+// Daily targets are in the draft too: targetMode ('auto' | 'custom') and t_kcal, t_protein, t_carbs, t_fat.
+const MACROS = ['kcal', 'protein', 'carbs', 'fat'];
+const TARGET_KEYS = MACROS.map((m) => `t_${m}`);
+const DRAFT_KEYS = ['name', 'diet', 'goal', 'height', 'weight', 'age', 'sex', 'activity', 'targetMode', ...TARGET_KEYS];
 const BODY_LIMITS = { height: [120, 230], weight: [30, 250], age: [12, 100] };
+const LIMITS = { ...BODY_LIMITS, ...Object.fromEntries(MACROS.map((m) => [`t_${m}`, TARGET_LIMITS[m]])) };
+const LABELS = { height: 'height', weight: 'weight', age: 'age', t_kcal: 'calories', t_protein: 'protein', t_carbs: 'carbs', t_fat: 'fat' };
+const fieldId = (key) => (key.startsWith('t_') ? `target-${key.slice(2)}` : `body-${key}`);
+
+/** Saved value of a draft key. Target fields start from your own targets or, if you have none, the calculated ones. */
+function saved(key) {
+  const p = data.profile;
+  if (key === 'targetMode') return p.customTargets ? 'custom' : 'auto';
+  if (key.startsWith('t_')) return (p.customTargets || autoTargets(p))[key.slice(2)];
+  return p[key];
+}
 
 /** Current value of a profile field: the unsaved edit if there is one, otherwise the saved value. */
 function val(key) {
-  return ui.draft && key in ui.draft ? ui.draft[key] : data.profile[key];
+  return ui.draft && key in ui.draft ? ui.draft[key] : saved(key);
 }
 
 function isDirty() {
-  return !!ui.draft && DRAFT_KEYS.some((k) => k in ui.draft && String(ui.draft[k] ?? '').trim() !== String(data.profile[k] ?? ''));
+  if (!ui.draft) return false;
+  const custom = val('targetMode') === 'custom';
+  return DRAFT_KEYS.some((k) => k in ui.draft && (custom || !k.startsWith('t_')) && String(ui.draft[k] ?? '').trim() !== String(saved(k) ?? ''));
 }
 
 /** Chips: change the draft and re-render to show the new selection. */
@@ -58,15 +74,16 @@ function typeDraft(e) {
   if (!e.target.name) return;
   const wasDirty = isDirty();
   ui.draft = { ...(ui.draft || {}), [e.target.name]: e.target.value };
-  if (wasDirty !== isDirty()) refresh();
+  // Target fields re-render on every key so the "adds up to" line stays right (the caret survives: inputs have ids).
+  if (wasDirty !== isDirty() || e.target.name.startsWith('t_')) refresh();
 }
 
 function readNumber(key) {
   const raw = String(val(key) ?? '').trim().replace(',', '.');
   if (!raw) return { value: null };
   const n = Number(raw);
-  const [min, max] = BODY_LIMITS[key];
-  if (!Number.isFinite(n) || n < min || n > max) return { error: `Check the ${key}: it should be between ${min} and ${max}.` };
+  const [min, max] = LIMITS[key];
+  if (!Number.isFinite(n) || n < min || n > max) return { error: `Check the ${LABELS[key]}: it should be between ${min} and ${max}.` };
   return { value: Math.round(n) };
 }
 
@@ -75,14 +92,26 @@ function saveProfile() {
   const body = {};
   for (const key of Object.keys(BODY_LIMITS)) {
     const r = readNumber(key);
-    if (r.error) { toast(r.error); document.getElementById(`body-${key}`)?.focus(); return; }
+    if (r.error) { toast(r.error); document.getElementById(fieldId(key))?.focus(); return; }
     body[key] = r.value;
   }
+  let customTargets = null;
+  if (val('targetMode') === 'custom') {
+    customTargets = {};
+    for (const key of TARGET_KEYS) {
+      const r = readNumber(key);
+      if (r.error || r.value == null) { toast(r.error || `Fill in your ${LABELS[key]} target.`); document.getElementById(fieldId(key))?.focus(); return; }
+      customTargets[key.slice(2)] = r.value;
+    }
+  }
   const hadTargets = hasBody(data.profile);
-  const next = { name: String(val('name') ?? '').trim(), diet: val('diet'), goal: val('goal'), sex: val('sex'), activity: val('activity'), ...body };
+  const hadCustom = !!data.profile.customTargets;
+  const next = { name: String(val('name') ?? '').trim(), diet: val('diet'), goal: val('goal'), sex: val('sex'), activity: val('activity'), ...body, customTargets };
   ui.draft = null;
   commit((d) => Object.assign(d.profile, next));
-  toast(!hadTargets && hasBody(data.profile) ? 'Saved. Your targets are now personal.' : 'Profile saved.');
+  toast(customTargets && !hadCustom ? 'Saved. Your targets, your rules.'
+    : !customTargets && hadCustom ? 'Saved. Back to calculated targets.'
+    : !hadTargets && hasBody(data.profile) ? 'Saved. Your targets are now personal.' : 'Profile saved.');
 }
 
 function discardProfile() {
@@ -105,9 +134,46 @@ function bodyPanel(goal) {
     <div class="chips">${Object.entries(SEX).map(([v, s]) => chip(s.label, val('sex') === v, () => setDraft('sex', v))).join('')}</div>
     <p class="flabel" style="margin-top:14px">How active are you?</p>
     <div class="chips">${Object.entries(ACTIVITY).map(([v, a]) => chip(a.label, val('activity') === v, () => setDraft('activity', v))).join('')}</div>
-    <p class="muted" style="margin-top:12px">${goal.personal
-      ? `Your daily target: <b>${goal.kcal} kcal</b> and <b>${goal.protein} g</b> of protein. It's an estimate, not medical advice.`
-      : 'Add your height and weight to get your own daily targets.'}</p>
+    <p class="muted" style="margin-top:12px">${goal.custom
+      ? 'You set your own daily targets below, so these details no longer change them.'
+      : goal.personal
+        ? `Your daily target: <b>${goal.kcal} kcal</b> and <b>${goal.protein} g</b> of protein. It's an estimate, not medical advice.`
+        : 'Add your height and weight to get your own daily targets.'}</p>
+  </div>`;
+}
+
+/** Daily targets: calculated for you, or typed by hand (from a dietitian, another app, or your own plan). */
+function targetsPanel() {
+  const custom = val('targetMode') === 'custom';
+  const auto = autoTargets(data.profile);
+  const field = (m, label, unit) => `<label class="field small" for="target-${m}">${label} (${unit})
+    <input id="target-${m}" name="t_${m}" inputmode="numeric" value="${esc(String(val(`t_${m}`) ?? ''))}" autocomplete="off"></label>`;
+  let check = '';
+  if (custom) {
+    const nums = Object.fromEntries(MACROS.map((m) => [m, Number(String(val(`t_${m}`) ?? '').replace(',', '.'))]));
+    if (MACROS.every((m) => Number.isFinite(nums[m]) && nums[m] > 0)) {
+      const sum = kcalFromMacros(nums);
+      const off = Math.abs(sum - nums.kcal) / nums.kcal > 0.1;
+      check = `<p class="${off ? 'tcheck warn' : 'tcheck'}">${icon(off ? 'alert' : 'check', 'i s')}<span>Your macros add up to <b>${sum} kcal</b>${off
+        ? `, and your calorie target is ${nums.kcal}. Fine if it's on purpose; otherwise adjust one of them.`
+        : '. They match your calorie target.'}</span></p>`;
+    }
+  }
+  return `<div class="panel" style="grid-column:1/-1">
+    <h2>Your daily targets</h2>
+    <p class="muted" style="margin:-6px 0 12px">Used for the Today ring, the macro bars and how much of your day a recipe covers.</p>
+    <div class="chips">
+      ${chip('Calculated for me', !custom, () => setDraft('targetMode', 'auto'))}
+      ${chip('Set my own', custom, () => setDraft('targetMode', 'custom'))}
+    </div>
+    ${custom ? `<form class="addform" style="margin-top:14px" ${submit(saveProfile)} ${input(typeDraft)}>
+        <div class="fields">${field('kcal', 'Calories', 'kcal')}${field('protein', 'Protein', 'g')}${field('carbs', 'Carbs', 'g')}${field('fat', 'Fat', 'g')}</div>
+        <button class="sr" type="submit" tabindex="-1">Save changes</button>
+      </form>
+      ${check}
+      <p class="muted" style="margin-top:8px">Calculated for you it would be ${auto.kcal} kcal · ${auto.protein} g protein · ${auto.carbs} g carbs · ${auto.fat} g fat.</p>`
+    : `<p class="muted" style="margin-top:12px">${auto.personal ? 'From your height, weight, age and activity' : 'General targets for your goal'}: ${auto.kcal} kcal · ${auto.protein} g protein · ${auto.carbs} g carbs · ${auto.fat} g fat.
+        Have numbers from a dietitian or another app? Choose <b>Set my own</b>.</p>`}
   </div>`;
 }
 
@@ -190,13 +256,15 @@ export function profileView() {
       <div class="panel">
         <h2>Your goal</h2>
         <div class="chips">${Object.entries(GOALS).map(([v, g]) => chip(g.label, val('goal') === v, () => setDraft('goal', v))).join('')}</div>
-        <p class="muted" style="margin-top:10px">${goal.personal ? 'Your' : 'General'} daily target: ${goal.kcal} kcal · ${goal.protein} g protein · ${goal.carbs} g carbs · ${goal.fat} g fat</p>
+        <p class="muted" style="margin-top:10px">${goal.custom ? 'Your own' : goal.personal ? 'Your' : 'General'} daily target: ${goal.kcal} kcal · ${goal.protein} g protein · ${goal.carbs} g carbs · ${goal.fat} g fat</p>
         <button class="setrow" style="margin-top:14px" aria-pressed="${p.tracker}" ${click(() => commit((d) => { d.profile.tracker = !d.profile.tracker; }))}>
           <span>Macro tracker<small>Shows protein, carbs and fat on every recipe</small></span>
           <span class="switch${p.tracker ? ' on' : ''}" aria-hidden="true"><i></i></span></button>
       </div>
 
       ${bodyPanel(goal)}
+
+      ${targetsPanel()}
 
       <div style="grid-column:1/-1">${saveBar(dirty, false)}</div>
 

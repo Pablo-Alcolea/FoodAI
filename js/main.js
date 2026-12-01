@@ -6,6 +6,7 @@ import { currentRoute } from './router.js';
 import { loadCatalog } from './domain/catalog.js';
 import { header, cameraButton, toastView } from './ui/components.js';
 import { applyTheme, onSystemThemeChange } from './ui/theme.js';
+import { celebrationView, animateCelebration, closeCelebration } from './ui/celebrate.js';
 import { homeView } from './views/home.js';
 import { scanView, resetScan } from './views/scan.js';
 import { recipeView } from './views/recipe.js';
@@ -49,8 +50,10 @@ function render() {
       <main class="wrap" id="main">${view(route.params)}</main>
       ${showCamera ? cameraButton() : ''}
       ${toastView()}
-    </div>`;
+    </div>
+    ${celebrationView()}`;
   restoreFocus(focus);
+  animateCelebration();
 }
 
 function onRouteChange() {
@@ -59,6 +62,7 @@ function onRouteChange() {
   if (route.name !== 'scan' && ui.scan.status !== 'idle') resetScan();
   ui.menuOpen = false;
   ui.planPick = null;
+  ui.planAdd = null;
   ui.confirmClearPlan = false;
   render();
   window.scrollTo(0, 0);
@@ -66,7 +70,11 @@ function onRouteChange() {
 
 async function start() {
   EVENT_TYPES.forEach((type) => document.addEventListener(type, (e) => dispatch(type, e)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.menuOpen) setUI({ menuOpen: false }); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (ui.celebrate) closeCelebration();
+    else if (ui.menuOpen) setUI({ menuOpen: false });
+  });
   window.addEventListener('hashchange', onRouteChange);
   subscribe(render);
   onSystemThemeChange(render);

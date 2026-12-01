@@ -9,7 +9,9 @@ import { emptyState } from '../ui/components.js';
 import { navigate } from '../router.js';
 import { findRecipe } from '../domain/catalog.js';
 import { consumeRecipe } from '../domain/fridge.js';
-import { LEVELS, levelOf } from '../domain/stats.js';
+import { currentStreak } from '../domain/stats.js';
+import { mealForNow } from '../domain/recipes.js';
+import { historyEntry, isCooked } from '../domain/plan.js';
 import { POINTS_PER_LEVEL } from '../config.js';
 import { isHealthy, HEALTHY_BONUS } from '../domain/health.js';
 import { portionsFor } from './recipe.js';
@@ -81,29 +83,31 @@ function toggleTimer(recipe) {
 }
 
 function finish(recipe) {
+  const today = todayISO();
   const portions = portionsFor(recipe.id);
-  const before = levelOf(data.xp);
   const healthy = isHealthy(recipe, data.profile);
-  const points = POINTS_PER_LEVEL * recipe.level + (healthy ? HEALTHY_BONUS : 0);
+  const bonus = healthy ? HEALTHY_BONUS : 0;
+  const points = POINTS_PER_LEVEL * recipe.level + bonus;
+  // The meal it was: the plan's slot if it was planned for today, otherwise the time of day.
+  const planned = data.plan.find((p) => p.date === today && p.recipeId === recipe.id && !isCooked(p, data.history));
+  const meal = planned?.meal || mealForNow();
+  const xpBefore = data.xp;
+  const streakBefore = currentStreak(data.history);
   let usedUp = [];
   commit((d) => {
     const result = consumeRecipe(d.fridge, recipe, portions);
     d.fridge = result.fridge;
     usedUp = result.usedUp;
-    const n = recipe.nutrition;
-    d.history.push({
-      id: uid(), date: todayISO(), recipeId: recipe.id, portions,
-      kcal: n.kcal * portions, protein: n.protein * portions, carbs: n.carbs * portions, fat: n.fat * portions
-    });
+    // The fridge loses every serving you cooked; your macros count only the one you eat.
+    d.history.push(historyEntry(recipe, today, meal, portions, uid));
     d.xp += points;
   });
   stopCooking();
   ui.cook = null;
-  ui.calDay = todayISO();
+  ui.calDay = today;
+  // Set after commit() so the celebration starts on the calendar screen, not under the cooking view.
+  ui.celebrate = { name: recipe.name, points, bonus, xpBefore, xpAfter: data.xp, streakBefore, streakAfter: currentStreak(data.history), usedUp, started: false };
   navigate('calendar');
-  const after = levelOf(data.xp);
-  if (after > before) toast(`Level up: ${LEVELS[after].name}! New recipes unlocked. The microwave is getting nervous.`);
-  else toast(`Done, and better than any delivery. +${points} points${healthy ? ' (healthy bonus included)' : ''}.${usedUp.length ? ` Used up: ${usedUp.join(', ')}.` : ' Fridge updated.'}`);
 }
 
 export function cookView(id) {

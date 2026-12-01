@@ -9,25 +9,46 @@ import { currentMonth } from './lib/dates.js';
 
 export function emptyData() {
   return {
-    version: 1,
+    version: 2,
     // height (cm), weight (kg) and age are optional: with them the daily targets are personal.
-    profile: { name: '', diet: 'omni', goal: 'maintain', tracker: true, height: null, weight: null, age: null, sex: 'other', activity: 'medium', theme: 'light' },
+    // customTargets: { kcal, protein, carbs, fat } typed by the person; null = calculated.
+    profile: { name: '', diet: 'omni', goal: 'maintain', tracker: true, height: null, weight: null, age: null, sex: 'other', activity: 'medium', theme: 'light', customTargets: null },
     fridge: [],      // { id, name, category, qty, unit, expires, basic, addedAt }
     shopping: [],    // { id, name, qty, unit, done, plan? } plan: added from the week plan
     plan: [],        // week plan: { id, date, meal: 'lunch'|'dinner', recipeId, portions }
     favorites: [],   // recipe ids
-    history: [],     // { id, date, recipeId, portions, kcal, protein, carbs, fat }
+    history: [],     // { id, date, recipeId, portions, kcal, protein, carbs, fat }: macros of ONE serving (what you ate)
     xp: 0
   };
+}
+
+/**
+ * Bring saved data (or a backup) up to the current version.
+ * Version 2: history macros are for one serving, the one you ate. Before, cooking 2 servings
+ * saved the macros of both, so the Today ring counted the guest's plate (or tomorrow's lunchbox) as yours.
+ */
+export function migrate(saved) {
+  if ((saved.version || 1) < 2) {
+    const one = (value, portions) => Math.round(value / portions);
+    saved.history = (saved.history || []).map((h) => (h.portions > 1
+      ? { ...h, kcal: one(h.kcal, h.portions), protein: one(h.protein, h.portions), carbs: one(h.carbs, h.portions), fat: one(h.fat, h.portions) }
+      : h));
+    saved.version = 2;
+  }
+  return saved;
 }
 
 function load() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyData();
-    const saved = JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    const oldVersion = parsed.version || 1;
+    const saved = migrate(parsed);
     const base = emptyData();
-    return { ...base, ...saved, profile: { ...base.profile, ...saved.profile } };
+    const out = { ...base, ...saved, profile: { ...base.profile, ...saved.profile } };
+    if (oldVersion < out.version) localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
+    return out;
   } catch (err) {
     console.warn('[FoodAI] Could not read saved data, starting fresh.', err);
     return emptyData();
@@ -55,6 +76,9 @@ export const ui = {
   planPick: null,               // week plan slot being filled: { date, meal }
   planQ: '',                    // search text in the slot picker
   planShow: 8,                  // how many recipes the slot picker shows (Show more adds a page)
+  logConsume: true,             // logging a past meal also takes one serving out of the fridge
+  celebrate: null,              // recipe just finished: { name, points, bonus, xpBefore, xpAfter, streakBefore, streakAfter, usedUp, started }
+  planAdd: null,                // recipe id whose "Add to plan" panel is open
   planSwapped: [],              // recipe ids swapped away in the plan, so Swap doesn't bring them back
   confirmClearPlan: false,
   calMonth: currentMonth(),

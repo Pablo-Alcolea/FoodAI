@@ -32,7 +32,7 @@ export function calendarView() {
     info = selEntries.map((e) => {
       const r = findRecipe(e.recipeId);
       return `<div class="dayentry"><h2>${esc(r?.name || 'Recipe')}</h2>
-        <p class="muted">${e.portions} ${e.portions === 1 ? 'serving' : 'servings'} · ${e.kcal} kcal</p>
+        <p class="muted">${e.portions === 1 ? `1 serving · ${e.kcal} kcal` : `Cooked ${e.portions} servings · ${e.kcal} kcal for you`}</p>
         ${r ? `<button class="btn" ${click(() => navigate(`recipe/${r.id}`))}>Make it again</button>` : ''}</div>`;
     }).join('');
   } else if (sel === today) {

@@ -38,6 +38,23 @@ export function hasBody(profile) {
  * the activity level and the goal; without them, the generic values in GOALS.
  */
 export function personalTargets(profile) {
+  const own = profile.customTargets;
+  if (own && own.kcal > 0) {
+    return { label: (GOALS[profile.goal] || GOALS.maintain).label, kcal: own.kcal, protein: own.protein, carbs: own.carbs, fat: own.fat, personal: true, custom: true };
+  }
+  return autoTargets(profile);
+}
+
+/** Limits for targets typed by hand (per day). */
+export const TARGET_LIMITS = { kcal: [1000, 5000], protein: [20, 400], carbs: [20, 800], fat: [15, 300] };
+
+/** kcal that some macros add up to: 4 per gram of protein and carbs, 9 per gram of fat. */
+export function kcalFromMacros({ protein, carbs, fat }) {
+  return Math.round(protein * 4 + carbs * 4 + fat * 9);
+}
+
+/** Targets calculated from the profile (Mifflin-St Jeor), or the general ones without height and weight. */
+export function autoTargets(profile) {
   const base = GOALS[profile.goal] || GOALS.maintain;
   if (!hasBody(profile)) return { ...base, personal: false };
   const age = profile.age > 0 ? profile.age : DEFAULT_AGE;

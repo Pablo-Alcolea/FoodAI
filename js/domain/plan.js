@@ -18,6 +18,51 @@ const ROTATE_TYPES = ['pasta', 'rice', 'eggs', 'handheld'];
 /** How long old entries are kept (past weeks are not shown, so this only keeps storage small). */
 const KEEP_DAYS = 56;
 
+/** In the afternoon (from 4 pm), today's lunch is history. */
+export function lunchIsGone() {
+  return ['snack', 'dinner'].includes(mealForNow());
+}
+
+/** A slot whose time is over: an earlier day, or today's lunch from 4 pm. There you log what you ate instead of planning. */
+export function slotPassed(date, meal) {
+  const today = todayISO();
+  return date < today || (date === today && meal === 'lunch' && lunchIsGone());
+}
+
+/** History entry for one serving of a recipe (macros are always for the one you eat). */
+export function historyEntry(recipe, date, meal, portions, makeId) {
+  const n = recipe.nutrition;
+  return { id: makeId(), date, meal, recipeId: recipe.id, portions, kcal: n.kcal, protein: n.protein, carbs: n.carbs, fat: n.fat };
+}
+
+/**
+ * Log a meal you ate but didn't cook through the app (you forgot, or it's past 4 pm).
+ * Counts for your macros and streak, earns no points. Optionally takes one serving out of the fridge.
+ * Mutates `d`: use it inside commit().
+ */
+export function logMeal(d, recipe, date, meal, { consume = true, makeId }) {
+  d.history.push({ ...historyEntry(recipe, date, meal, 1, makeId), logged: true });
+  if (consume) d.fridge = consumeRecipe(d.fridge, recipe, 1).fridge;
+}
+
+/** Meals eaten in a slot that the plan doesn't explain (cooked or logged without planning). */
+export function eatenAt(data, date, meal) {
+  const planned = entryAt(data.plan, date, meal);
+  return data.history.filter((h) => h.date === date && h.meal === meal && h.recipeId !== planned?.recipeId);
+}
+
+/** Other things eaten that day that don't sit in a lunch or dinner slot (breakfast, snacks, old entries without a meal). */
+export function eatenElsewhere(data, date) {
+  const planned = new Set(data.plan.filter((p) => p.date === date).map((p) => p.recipeId));
+  return data.history.filter((h) => h.date === date && !PLAN_MEALS.includes(h.meal) && !planned.has(h.recipeId));
+}
+
+/** Put a recipe in a slot, replacing whatever was there. Returns the new plan. */
+export function placeInPlan(plan, { date, meal, recipeId, portions = 1 }, makeId) {
+  const rest = plan.filter((p) => !(p.date === date && p.meal === meal));
+  return prunePlan([...rest, { id: makeId(), date, meal, recipeId, portions }]);
+}
+
 const mealOrder = (m) => PLAN_MEALS.indexOf(m);
 const byDateAndMeal = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : mealOrder(a.meal) - mealOrder(b.meal));
 
@@ -95,8 +140,7 @@ export function autoPlan(data, days) {
   };
   upcoming({ ...data, plan }, today).forEach(consume);
 
-  // In the afternoon, today's lunch is history: start with dinner.
-  const lunchGone = ['snack', 'dinner'].includes(mealForNow());
+  const lunchGone = lunchIsGone();
   let added = 0;
   days.filter((d) => d >= today).forEach((date) => {
     PLAN_MEALS.forEach((meal) => {

@@ -9,9 +9,81 @@ import { missingIngredients, staplesToCheck } from '../domain/fridge.js';
 import { LEVELS, levelOf } from '../domain/stats.js';
 import { personalTargets, healthTags, healthTip, isHealthy, HEALTHY_BONUS } from '../domain/health.js';
 import { norm } from '../lib/utils.js';
+import { addDays, longDate, shortDate, todayISO, weekdayName } from '../lib/dates.js';
+import { MEALS } from '../domain/recipes.js';
+import { PLAN_MEALS, entryAt, placeInPlan, upcoming, lunchIsGone, isCooked, logMeal } from '../domain/plan.js';
 
+const PLAN_DAYS = 7;
+
+function dayName(date) {
+  const today = todayISO();
+  if (date === today) return 'Today';
+  if (date === addDays(today, 1)) return 'Tomorrow';
+  return weekdayName(date);
+}
+
+function addToPlan(recipe, date, meal, portions) {
+  ui.planAdd = null;
+  commit((d) => { d.plan = placeInPlan(d.plan, { date, meal, recipeId: recipe.id, portions }, uid); });
+  toast(`On the plan: ${dayName(date).toLowerCase()}, ${MEALS[meal].toLowerCase()}. The shopping maths is already done.`);
+}
+
+/** Today's lunch after 4 pm: you can't plan it any more, but you can log that you ate it. */
+function logToday(recipe) {
+  ui.planAdd = null;
+  commit((d) => logMeal(d, recipe, todayISO(), 'lunch', { consume: true, makeId: uid }));
+  toast(`Logged as today's lunch. Better late than never. One serving is out of your fridge.`);
+}
+
+/** "Add to plan" next to Start cooking. Once planned, it says when. */
+function planButton(recipe, locked) {
+  if (locked) return '';
+  const open = ui.planAdd === recipe.id;
+  const mine = upcoming(data).filter((p) => p.recipeId === recipe.id);
+  const label = mine.length
+    ? `On your plan: ${dayName(mine[0].date)}, ${MEALS[mine[0].meal].toLowerCase()}${mine.length > 1 ? ` +${mine.length - 1}` : ''}`
+    : 'Add to plan';
+  return `<button class="btn${mine.length ? ' planned' : ''}" id="plan-add-btn" aria-expanded="${open}" aria-controls="plan-add"
+    ${click(() => setUI({ planAdd: open ? null : recipe.id }))}>${icon('calendar')}${label}</button>`;
+}
+
+/** The next 7 days with their lunch and dinner slots, saying what each one would replace. */
+function planPanel(recipe, portions) {
+  const today = todayISO();
+  const days = Array.from({ length: PLAN_DAYS }, (_, i) => addDays(today, i));
+  const rows = days.map((date) => {
+    const slots = PLAN_MEALS.map((meal) => {
+      const entry = entryAt(data.plan, date, meal);
+      const current = entry && findRecipe(entry.recipeId);
+      const here = entry?.recipeId === recipe.id;
+      const gone = date === today && meal === 'lunch' && lunchIsGone();
+      const ate = gone && data.history.find((h) => h.date === today && h.meal === 'lunch');
+      const ateName = ate && findRecipe(ate.recipeId)?.name;
+      const sub = ate ? `Eaten: ${ateName || 'logged'}` : gone ? 'Ate it already? Log it' : here ? 'Already planned' : current ? `Replaces ${current.name}` : 'Free';
+      const cls = ate ? ' on' : gone ? ' log' : here ? ' on' : current ? ' taken' : '';
+      return `<button class="padd${cls}" ${ate || here ? 'disabled' : ''}
+        aria-label="${MEALS[meal]}, ${longDate(date)}: ${esc(sub)}" ${click(() => (gone ? logToday(recipe) : addToPlan(recipe, date, meal, portions)))}>
+        <span class="pmeal">${MEALS[meal]}</span><span class="paddsub">${esc(sub)}</span></button>`;
+    }).join('');
+    return `<li class="paddday"><span class="pdate"><b>${dayName(date)}</b><span>${shortDate(date)}</span></span><div class="paddslots">${slots}</div></li>`;
+  }).join('');
+  return `<div class="panel planadd" id="plan-add">
+    <div class="dhead"><h2>Add to your week plan</h2>
+      <button class="mini" aria-label="Close" ${click(() => setUI({ planAdd: null }))}>${icon('x')}</button></div>
+    <p class="muted">${portions} ${portions === 1 ? 'serving' : 'servings'}. Pick a slot and we count it in the plan's shopping.</p>
+    <ul class="padddays">${rows}</ul>
+    <button class="linkbtn" ${click(() => navigate('plan'))}>See the week plan</button>
+  </div>`;
+}
+
+/**
+ * Servings for a recipe: what you chose on screen, or else what the week plan says for today
+ * (so cooking a meal planned for 2 takes 2 servings out of the fridge), or else 1.
+ */
 export function portionsFor(id) {
-  return ui.portions[id] || 1;
+  if (ui.portions[id]) return ui.portions[id];
+  const planned = data.plan.find((p) => p.date === todayISO() && p.recipeId === id && !isCooked(p, data.history));
+  return planned?.portions || 1;
 }
 
 function setPortions(id, n) {
@@ -66,12 +138,12 @@ function summaryPanel(recipe, portions, missing) {
       ? `<p class="match warn">Missing: ${esc(missing.map((m) => m.name.toLowerCase()).join(', '))}</p>`
       : '<p class="match ok">You have everything in your fridge</p>'}
     ${p.tracker ? `<div class="mbox" style="margin-top:14px">
-      <div class="m"><span>Energy</span><b>${n.kcal * portions}</b><span>kcal</span></div>
-      <div class="m"><span>${icon('egg', 'i s')}Protein</span><b>${n.protein * portions} g</b></div>
-      <div class="m"><span>${icon('cube', 'i s')}Carbs</span><b>${n.carbs * portions} g</b></div>
-      <div class="m"><span>${icon('drop', 'i s')}Fat</span><b>${n.fat * portions} g</b></div>
+      <div class="m"><span>Energy</span><b>${n.kcal}</b><span>kcal</span></div>
+      <div class="m"><span>${icon('egg', 'i s')}Protein</span><b>${n.protein} g</b></div>
+      <div class="m"><span>${icon('cube', 'i s')}Carbs</span><b>${n.carbs} g</b></div>
+      <div class="m"><span>${icon('drop', 'i s')}Fat</span><b>${n.fat} g</b></div>
     </div>
-    ${portions > 1 ? `<p class="muted" style="margin-top:8px">Totals for ${portions} servings.</p>` : ''}
+    <p class="muted" style="margin-top:8px">Per serving.${portions > 1 ? ` The ingredients are for ${portions} servings, but your daily count only adds the one you eat. The rest is for your guest or tomorrow's lunchbox.` : ''}</p>
     <p class="fit">One serving is <b>${pctKcal}%</b> of your daily energy and <b>${pctProt}%</b> of your protein${t.personal ? '' : ' (general targets; add your height and weight in your profile to make them yours)'}.</p>` : ''}
     <div class="health${healthy ? ' good' : ''}">
       <p class="hhead">${icon('leaf', 'i s')}${healthy ? 'Healthy choice for you' : 'Make it healthier'}</p>
@@ -124,8 +196,10 @@ export function recipeView(id) {
     </figure>` : ''}
     <div class="ractions">
       ${startCookingButton(recipe, locked)}
+      ${planButton(recipe, locked)}
       ${servingsStepper(id, portions)}
     </div>
+    ${ui.planAdd === id && !locked ? planPanel(recipe, portions) : ''}
     <div class="detail">
       <div class="dcol">
         ${summaryPanel(recipe, portions, missing)}
