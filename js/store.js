@@ -13,7 +13,8 @@ export function emptyData() {
     // height (cm), weight (kg) and age are optional: with them the daily targets are personal.
     profile: { name: '', diet: 'omni', goal: 'maintain', tracker: true, height: null, weight: null, age: null, sex: 'other', activity: 'medium', theme: 'light' },
     fridge: [],      // { id, name, category, qty, unit, expires, basic, addedAt }
-    shopping: [],    // { id, name, qty, unit, done }
+    shopping: [],    // { id, name, qty, unit, done, plan? } plan: added from the week plan
+    plan: [],        // week plan: { id, date, meal: 'lunch'|'dinner', recipeId, portions }
     favorites: [],   // recipe ids
     history: [],     // { id, date, recipeId, portions, kcal, protein, carbs, fat }
     xp: 0
@@ -50,6 +51,12 @@ export const ui = {
   draft: null,                  // profile edits not saved yet: { name, diet, goal, height, weight, age, sex, activity }
   swaps: [],                    // home suggestions swapped by the person: [{ from, to }]
   swappedIn: null,              // recipe id that just came in, to animate its card once
+  planWeek: 0,                  // week plan: 0 = this week, 1 = next week…
+  planPick: null,               // week plan slot being filled: { date, meal }
+  planQ: '',                    // search text in the slot picker
+  planShow: 8,                  // how many recipes the slot picker shows (Show more adds a page)
+  planSwapped: [],              // recipe ids swapped away in the plan, so Swap doesn't bring them back
+  confirmClearPlan: false,
   calMonth: currentMonth(),
   calDay: null
 };

@@ -12,6 +12,7 @@ import { recipeView } from './views/recipe.js';
 import { cookView, stopCooking } from './views/cook.js';
 import { fridgeView } from './views/fridge.js';
 import { shoppingView } from './views/shopping.js';
+import { planView } from './views/plan.js';
 import { calendarView } from './views/calendar.js';
 import { discoverView } from './views/discover.js';
 import { favoritesView } from './views/favorites.js';
@@ -24,6 +25,7 @@ const VIEWS = {
   cook: ([id]) => cookView(id),
   fridge: () => fridgeView(),
   shopping: () => shoppingView(),
+  plan: () => planView(),
   calendar: () => calendarView(),
   discover: () => discoverView(),
   favorites: () => favoritesView(),
@@ -56,6 +58,8 @@ function onRouteChange() {
   if (route.name !== 'cook') stopCooking();
   if (route.name !== 'scan' && ui.scan.status !== 'idle') resetScan();
   ui.menuOpen = false;
+  ui.planPick = null;
+  ui.confirmClearPlan = false;
   render();
   window.scrollTo(0, 0);
 }

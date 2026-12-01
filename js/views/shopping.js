@@ -1,12 +1,30 @@
 import { data, commit, toast } from '../store.js';
 import { click, submit, formValues } from '../lib/dom.js';
-import { esc, formatQty, lowerFirst, norm, uid, UNITS } from '../lib/utils.js';
+import { esc, formatQty, lowerFirst, norm, plural, uid, UNITS } from '../lib/utils.js';
 import { icon } from '../ui/icons.js';
 import { backButton, emptyState } from '../ui/components.js';
 import { RECIPES, INGREDIENTS, ingredientInfo } from '../domain/catalog.js';
 import { addItems, isLow, missingIngredients, expiryStatus } from '../domain/fridge.js';
 import { fitsDiet } from '../domain/recipes.js';
 import { levelOf } from '../domain/stats.js';
+import { planShopping, addPlanShopping, upcoming } from '../domain/plan.js';
+import { navigate } from '../router.js';
+
+/** Banner that links the list with the week plan. */
+function planBanner() {
+  const planned = upcoming(data).length;
+  if (!planned) {
+    return `<div class="note">${icon('calendar', 'i s')}<span style="flex:1">Plan the week and we write this list for you.</span>
+      <button class="addb" ${click(() => navigate('plan'))}>Plan my week</button></div>`;
+  }
+  const rows = planShopping(data);
+  if (!rows.length) {
+    return `<div class="note">${icon('calendar', 'i s')}<span style="flex:1">Your ${plural(planned, 'planned meal is', 'planned meals are')} covered.</span>
+      <button class="addb" ${click(() => navigate('plan'))}>See the plan</button></div>`;
+  }
+  return `<div class="note warn">${icon('calendar', 'i s')}<span style="flex:1">Your week plan still needs <b>${plural(rows.length, 'thing', 'things')}</b>: ${esc(rows.map((r) => r.name.toLowerCase()).join(', '))}.</span>
+    <button class="addb" ${click(() => { commit((d) => addPlanShopping(d, rows, uid)); toast(`${plural(rows.length, 'item', 'items')} added from your plan.`); })}>${icon('plus', 'i s')}Add them</button></div>`;
+}
 
 function onList(name) {
   return data.shopping.some((s) => !s.done && norm(s.name) === norm(name));
@@ -60,6 +78,7 @@ export function shoppingView() {
     </div>
     <div class="split">
       <div class="main">
+        ${planBanner()}
         <form class="panel addform" ${submit((e, form) => {
           const v = formValues(form);
           if (!v.name.trim()) return;
@@ -80,7 +99,7 @@ export function shoppingView() {
             <button class="box-btn" aria-pressed="${s.done}" aria-label="${s.done ? 'Not bought yet' : 'Bought'}: ${esc(s.name)}"
               ${click(() => commit((d) => { d.shopping = d.shopping.map((x) => (x.id === s.id ? { ...x, done: !x.done } : x)); }))}>
               <span class="box">${icon('check', 'i s')}</span></button>
-            <span class="txt"><b>${esc(s.name)}</b><span>${formatQty(s.qty, s.unit)}</span></span>
+            <span class="txt"><b>${esc(s.name)}</b><span>${formatQty(s.qty, s.unit)}${s.plan ? `${s.qty != null ? ' · ' : ''}<span class="plantag">Week plan</span>` : ''}</span></span>
             <button class="mini" aria-label="Remove ${esc(s.name)} from the list" ${click(() => commit((d) => { d.shopping = d.shopping.filter((x) => x.id !== s.id); }))}>${icon('trash')}</button>
           </li>`).join('')}</ul>`
         : `<div style="margin-top:16px">${emptyState('cart', 'Your shopping list is empty. Either you have everything or you are in denial.')}</div>`}

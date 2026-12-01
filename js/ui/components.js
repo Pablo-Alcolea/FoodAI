@@ -8,6 +8,7 @@ import { navigate, goBack } from '../router.js';
 import { missingIngredients } from '../domain/fridge.js';
 import { LEVELS, currentStreak, levelOf } from '../domain/stats.js';
 import { isHealthy } from '../domain/health.js';
+import { upcoming } from '../domain/plan.js';
 
 export function toggleFavorite(recipe) {
   const isFav = data.favorites.includes(recipe.id);
@@ -98,6 +99,7 @@ export function emptyState(iconName, text, actions = '') {
 export function header(route) {
   const streak = currentStreak(data.history);
   const toBuy = data.shopping.filter((s) => !s.done).length;
+  const planned = upcoming(data).length;
   const item = (name, iconName, title, sub, badge, color, badgeStyle) => `
     <button class="mitem${route === name ? ' on' : ''}" ${click(() => navigate(name))}>
       <span class="micon"${color ? ` style="color:${color}"` : ''}>${icon(iconName)}</span>
@@ -114,6 +116,7 @@ export function header(route) {
       ${ui.menuOpen ? `<nav class="dropdown" aria-label="Main menu">
         ${item('fridge', 'fridge', 'Fridge', 'Your ingredients', data.fridge.length, '', 'background:var(--green-soft);color:var(--green-strong)')}
         ${item('shopping', 'cart', 'Shopping list', 'What to buy next', toBuy || null, '', 'background:var(--green-soft);color:var(--green-strong)')}
+        ${item('plan', 'calendar', 'Week plan', 'Lunch and dinner, sorted', planned || null, '', 'background:var(--green-soft);color:var(--green-strong)')}
         ${item('calendar', 'flame', 'Streak', 'Calendar of what you cook', streak, 'var(--orange)', '')}
         ${item('discover', 'hat', 'Discover', 'Search by ingredient or macros', null, '', '')}
         ${item('favorites', 'heart', 'Favourites', 'Your saved recipes', data.favorites.length, 'var(--pink)', 'background:var(--pink-soft);color:var(--pink-text)')}

@@ -45,7 +45,8 @@ On a phone, the camera button opens the camera. Offline mode does not work over 
 | **Suggestions** | Get recipes based on your fridge, diet, and level. Recipes you can make with everything you have come first, with priority given to ingredients that are close to expiring, and then to the healthiest recipes for your goal. Recipes cooked today or yesterday are not suggested. A weekly challenge on the home screen encourages five healthy meals a week. |
 | **Recipe** | Start cooking and choose the servings at the top. An "At a glance" summary comes before the ingredients: time, nutrition, how much of your daily target one serving covers, health tags and a tip to make it healthier. The dish photo opens from the thumbnail next to the title. Below are the available and missing ingredients and an option to add the missing ones to your shopping list. |
 | **Cooking mode** | Follow one step per screen, use timers with sound and vibration, and keep the screen awake. When you finish, ingredient quantities are deducted from your fridge (pantry staples are kept), the meal is added to your history, and you earn points (plus a bonus for healthy recipes). |
-| **Shopping list** | Add items, mark them as purchased, and move them to your fridge with one tap. Get suggestions based on low-stock or expired items and ingredients missing from recipes you are close to making. |
+| **Week plan** | Plan lunch and dinner for this week and the next three. "Plan my week" fills the empty slots in one tap: recipes you can make with what you have go first, so food that expires soon gets used, and dish types rotate (no pasta, rice, egg dishes or wraps on two days in a row). Add a meal by hand with a search, swap it for a similar one or remove it. Planned meals count as done once you cook them that day, and home shows what is on the plan for the current meal. |
+| **Shopping list** | Add items, mark them as purchased, and move them to your fridge with one tap. Get suggestions based on low-stock or expired items and ingredients missing from recipes you are close to making. The week plan adds what it needs in one tap: it adds up what all the planned meals use, takes off what is in your fridge, what will have expired by that day and what is already on the list. |
 | **Streak / calendar** | Browse a monthly calendar of what you cooked, your current streak, and your longest streak. |
 | **Discover** | Search by dish or ingredient, and filter by protein, carbohydrates, cooking time, level, or recipes you can make with what you have. |
 | **Favorites** | Save recipes with the heart button. |
@@ -69,9 +70,9 @@ FoodAI/
 │   ├── main.js             ← startup, events, and view selection
 │   ├── config.js           ← settings (recognition URL, points, etc.)
 │   ├── store.js            ← state: `data` (persistent) and `ui` (temporary)
-│   ├── router.js           ← hash routes (#/fridge, #/recipe/id, etc.)
+│   ├── router.js           ← hash routes (#/fridge, #/plan, #/recipe/id, etc.)
 │   ├── lib/                ← utilities: dates, text, and events
-│   ├── domain/             ← business logic without HTML: fridge, recipes, stats, health, demo
+│   ├── domain/             ← business logic without HTML: fridge, recipes, plan, stats, health, demo
 │   ├── services/recognition.js ← photo recognition
 │   ├── ui/                 ← icons and reusable components (cards, header, etc.)
 │   └── views/              ← one file per screen
@@ -149,6 +150,7 @@ Nothing else needs to change: `js/services/recognition.js` already makes the req
 - Add user accounts and a database (such as Supabase or Firebase) to sync data between devices.
 - Add more recipes or import them from a recipe API.
 - Add expiry notifications.
+- Week plan: breakfast slots, cooking two servings and keeping the second for the next day, and adding a recipe to the plan from the recipe screen.
 - Consider React or Vue if the project grows significantly; the logic in `js/domain/` can be reused as-is.
 
 ## Push changes to GitHub

@@ -71,10 +71,20 @@ export function monthGrid(ym) {
   return cells;
 }
 
+/** ISO dates Monday..Sunday of the week that contains `iso`. */
+export function weekOf(iso) {
+  const offset = (fromISO(iso).getDay() + 6) % 7;
+  const monday = addDays(iso, -offset);
+  return Array.from({ length: 7 }, (_, i) => addDays(monday, i));
+}
+
 /** ISO dates Monday..Sunday of the current week. */
 export function currentWeek() {
-  const today = todayISO();
-  const offset = (fromISO(today).getDay() + 6) % 7;
-  const monday = addDays(today, -offset);
-  return Array.from({ length: 7 }, (_, i) => addDays(monday, i));
+  return weekOf(todayISO());
+}
+
+/** "1 Dec" */
+export function shortDate(iso) {
+  const d = fromISO(iso);
+  return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
 }

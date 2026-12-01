@@ -13,6 +13,17 @@ import { demoData } from '../domain/demo.js';
 import { goalLine, healthyThisWeek, hasBody, WEEKLY_HEALTHY_GOAL, personalTargets, rangeStatus } from '../domain/health.js';
 import { GOALS } from '../domain/stats.js';
 import { homeTip } from '../domain/tips.js';
+import { entryAt, isCooked } from '../domain/plan.js';
+
+/** What the week plan says for this meal today, if anything. */
+function plannedToday(meal) {
+  const entry = entryAt(data.plan, todayISO(), meal);
+  const recipe = entry && !isCooked(entry, data.history) && findRecipe(entry.recipeId);
+  if (!recipe) return '';
+  return `<div class="note plan">${icon('calendar', 'i s')}<span style="flex:1">On your plan for ${MEALS[meal].toLowerCase()}: <b>${esc(recipe.name)}</b>. Past you already decided.</span>
+    <button class="addb" ${click(() => navigate(`recipe/${recipe.id}`))}>Open recipe</button>
+    <button class="addb" ${click(() => navigate('plan'))}>Week plan</button></div>`;
+}
 
 function welcome() {
   return `<section aria-labelledby="h-home">
@@ -165,6 +176,7 @@ export function homeView() {
     ${expiring.length ? `<div class="note warn">${icon('alert', 'i s')}<span>Use soon: <b>${esc(expiring.map((i) => i.name).join(', '))}</b>. Recipes that use them come first, before they turn into a science project.</span></div>` : ''}
     <h2 class="sr">Ideas for ${MEALS[meal].toLowerCase()}</h2>
     ${mealTabs(meal)}
+    ${plannedToday(meal)}
     ${suggestions.length
       ? `<div class="grid">${suggestions.map((r, i) => recipeCard(r, { swap: { id: `swap-${i}`, onClick: () => swapSuggestion(i, suggestions, meal) } })).join('')}</div>`
       : emptyState('pot', EMPTY_MEAL[meal], `<button class="btn" ${click(() => { setUI({ discover: { ...ui.discover, meal } }); navigate('discover'); })}>See all ${MEALS[meal].toLowerCase()} recipes</button>`)}
