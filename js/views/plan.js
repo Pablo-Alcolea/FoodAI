@@ -13,7 +13,7 @@ import { MEALS } from '../domain/recipes.js';
 import { expiryStatus, missingIngredients } from '../domain/fridge.js';
 import {
   PLAN_MEALS, entryAt, isCooked, autoPlan, swapPlanned, planOptions, planShopping,
-  addPlanShopping, placeInPlan, expiringNotPlanned, upcoming, slotPassed, logMeal, eatenAt, eatenElsewhere
+  addPlanShopping, placeInPlan, expiringNotPlanned, upcoming, slotPassed, logMeal, removeHistoryEntry, eatenAt, eatenElsewhere
 } from '../domain/plan.js';
 
 const WEEKS_AHEAD = 3;
@@ -63,20 +63,22 @@ function consumeNote() {
 function logSlot(date, meal, recipe) {
   ui.planPick = null;
   ui.planQ = '';
-  commit((d) => logMeal(d, recipe, date, meal, { consume: ui.logConsume, makeId: uid }));
-  toast(`Logged ${lowerFirst(recipe.name)} for ${weekdayName(date)}'s ${MEALS[meal].toLowerCase()}. Better late than never.${consumeNote()}`);
+  let points = 0;
+  commit((d) => { points = logMeal(d, recipe, date, meal, { consume: ui.logConsume, makeId: uid }); });
+  toast(`Logged ${lowerFirst(recipe.name)} for ${weekdayName(date)}'s ${MEALS[meal].toLowerCase()}. +${points} points. Better late than never.${consumeNote()}`);
 }
 
 /** A planned meal whose time is over: yes, you ate it. */
 function ateIt(entry, recipe) {
-  commit((d) => logMeal(d, recipe, entry.date, entry.meal, { consume: ui.logConsume, makeId: uid }));
-  toast(`Logged. ${recipe.name} counts for that day.${consumeNote()}`);
+  let points = 0;
+  commit((d) => { points = logMeal(d, recipe, entry.date, entry.meal, { consume: ui.logConsume, makeId: uid }); });
+  toast(`Logged. ${recipe.name} counts for that day. +${points} points.${consumeNote()}`);
 }
 
-/** Take a meal off what you ate (it was logged by mistake). The fridge is not refilled. */
+/** Take a meal off what you ate (it was logged by mistake). Its points go too; the fridge is not refilled. */
 function removeEaten(h) {
-  commit((d) => { d.history = d.history.filter((x) => x.id !== h.id); });
-  toast('Taken off what you ate. Your fridge stays as it is.');
+  commit((d) => removeHistoryEntry(d, h.id));
+  toast(h.points ? `Taken off what you ate, with its ${h.points} points. Your fridge stays as it is.` : 'Taken off what you ate. Your fridge stays as it is.');
 }
 
 function swapSlot(entry) {

@@ -31,8 +31,9 @@ function addToPlan(recipe, date, meal, portions) {
 /** Today's lunch after 4 pm: you can't plan it any more, but you can log that you ate it. */
 function logToday(recipe) {
   ui.planAdd = null;
-  commit((d) => logMeal(d, recipe, todayISO(), 'lunch', { consume: true, makeId: uid }));
-  toast(`Logged as today's lunch. Better late than never. One serving is out of your fridge.`);
+  let points = 0;
+  commit((d) => { points = logMeal(d, recipe, todayISO(), 'lunch', { consume: true, makeId: uid }); });
+  toast(`Logged as today's lunch. +${points} points. Better late than never. One serving is out of your fridge.`);
 }
 
 /** "Add to plan" next to Start cooking. Once planned, it says when. */

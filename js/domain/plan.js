@@ -7,6 +7,8 @@
 import { findRecipe } from './catalog.js';
 import { rankRecipes, mealForNow, mealsOf } from './recipes.js';
 import { consumeRecipe } from './fridge.js';
+import { isHealthy, HEALTHY_BONUS } from './health.js';
+import { POINTS_PER_LEVEL, LOGGED_POINTS_SHARE } from '../config.js';
 import { addDays, todayISO } from '../lib/dates.js';
 import { norm, round } from '../lib/utils.js';
 
@@ -36,13 +38,34 @@ export function historyEntry(recipe, date, meal, portions, makeId) {
 }
 
 /**
+ * Points for eating a recipe: POINTS_PER_LEVEL × level, plus the healthy bonus.
+ * Logged by hand it's a share of that, because cooking it step by step is what the app teaches.
+ */
+export function mealPoints(recipe, profile, { logged = false } = {}) {
+  const bonus = isHealthy(recipe, profile) ? HEALTHY_BONUS : 0;
+  const share = logged ? LOGGED_POINTS_SHARE : 1;
+  return { points: Math.round((POINTS_PER_LEVEL * recipe.level + bonus) * share), bonus: Math.round(bonus * share) };
+}
+
+/**
  * Log a meal you ate but didn't cook through the app (you forgot, or it's past 4 pm).
- * Counts for your macros and streak, earns no points. Optionally takes one serving out of the fridge.
- * Mutates `d`: use it inside commit().
+ * Counts for your macros and streak and earns logged points. Optionally takes one serving out of the fridge.
+ * Mutates `d`: use it inside commit(). Returns the points earned.
  */
 export function logMeal(d, recipe, date, meal, { consume = true, makeId }) {
-  d.history.push({ ...historyEntry(recipe, date, meal, 1, makeId), logged: true });
+  const { points } = mealPoints(recipe, d.profile, { logged: true });
+  d.history.push({ ...historyEntry(recipe, date, meal, 1, makeId), logged: true, points });
+  d.xp += points;
   if (consume) d.fridge = consumeRecipe(d.fridge, recipe, 1).fridge;
+  return points;
+}
+
+/** Take an entry off the history, and the points it earned with it. Mutates `d`. */
+export function removeHistoryEntry(d, id) {
+  const entry = d.history.find((h) => h.id === id);
+  if (!entry) return;
+  d.history = d.history.filter((h) => h.id !== id);
+  d.xp = Math.max(0, d.xp - (entry.points || 0));
 }
 
 /** Meals eaten in a slot that the plan doesn't explain (cooked or logged without planning). */

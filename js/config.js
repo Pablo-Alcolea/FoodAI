@@ -19,3 +19,6 @@ export const STORAGE_KEY = 'foodai:data:v1';
 
 /** Points earned per finished recipe = POINTS_PER_LEVEL × recipe level. */
 export const POINTS_PER_LEVEL = 30;
+
+/** A meal logged by hand (not cooked step by step in the app) earns this share of the points. */
+export const LOGGED_POINTS_SHARE = 0.5;

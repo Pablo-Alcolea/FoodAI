@@ -11,9 +11,7 @@ import { findRecipe } from '../domain/catalog.js';
 import { consumeRecipe } from '../domain/fridge.js';
 import { currentStreak } from '../domain/stats.js';
 import { mealForNow } from '../domain/recipes.js';
-import { historyEntry, isCooked } from '../domain/plan.js';
-import { POINTS_PER_LEVEL } from '../config.js';
-import { isHealthy, HEALTHY_BONUS } from '../domain/health.js';
+import { historyEntry, isCooked, mealPoints } from '../domain/plan.js';
 import { portionsFor } from './recipe.js';
 
 let interval = null;
@@ -85,9 +83,7 @@ function toggleTimer(recipe) {
 function finish(recipe) {
   const today = todayISO();
   const portions = portionsFor(recipe.id);
-  const healthy = isHealthy(recipe, data.profile);
-  const bonus = healthy ? HEALTHY_BONUS : 0;
-  const points = POINTS_PER_LEVEL * recipe.level + bonus;
+  const { points, bonus } = mealPoints(recipe, data.profile);
   // The meal it was: the plan's slot if it was planned for today, otherwise the time of day.
   const planned = data.plan.find((p) => p.date === today && p.recipeId === recipe.id && !isCooked(p, data.history));
   const meal = planned?.meal || mealForNow();
@@ -99,7 +95,7 @@ function finish(recipe) {
     d.fridge = result.fridge;
     usedUp = result.usedUp;
     // The fridge loses every serving you cooked; your macros count only the one you eat.
-    d.history.push(historyEntry(recipe, today, meal, portions, uid));
+    d.history.push({ ...historyEntry(recipe, today, meal, portions, uid), points });
     d.xp += points;
   });
   stopCooking();
